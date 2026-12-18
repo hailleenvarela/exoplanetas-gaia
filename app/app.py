@@ -137,10 +137,20 @@ pagina_nicho = ui.nav_panel(
              class_="lead2"),
         ui.layout_columns(
             ui.input_checkbox_group("classes", "Classe do candidato", CLASSES, selected=CLASSES, inline=True),
-            ui.div(ui.input_switch("limites", "Mostrar limites superiores de massa", True),
-                   ui.input_switch("populacoes", "Mostrar populações (GMM)", True)),
+            ui.input_switch("populacoes", "Mostrar populações (GMM)", True),
             col_widths=[7, 5]),
         output_widget("g_nicho"),
+        ui.div(
+            ui.h3("Quantos candidatos têm a massa bem determinada?"),
+            ui.p(f"Dos {br(D.KPI['astro_total'])} candidatos de astrometria, só "
+                 f"{br(D.KPI['astro_massa_medida'])} têm a massa do companheiro medida — são os pontos do gráfico. "
+                 f"Outros {br(D.KPI['astro_so_limite'])} têm apenas um limite superior, e em só "
+                 f"{br(D.KPI['astro_limite_abaixo_80'])} deles esse limite fica abaixo de ~80 massas de Júpiter, "
+                 "a massa mínima de uma estrela. Ou seja: para a grande maioria dos candidatos, os dados do DR4 "
+                 "ainda não dizem se o companheiro é um planeta, uma anã marrom ou uma estrela pequena — "
+                 "medidas de velocidade radial ou o próximo release do Gaia vão decidir.",
+                 class_="lead2"),
+            class_="cartao", style="margin-top:24px"),
         class_="conteudo"),
 )
 
@@ -269,7 +279,8 @@ def server(input, output, session):
 
     @render_plotly
     def g_nicho():
-        return G.nicho(list(input.classes()), input.limites(), input.populacoes())
+        return G.nicho(list(input.classes()), mostrar_limites=False,
+                       mostrar_populacoes=input.populacoes())
 
     @render_plotly
     def g_hr():

@@ -37,13 +37,21 @@ Um GMM foi ajustado ao log do período e ao log da massa dos planetas confirmado
 
 ### Referências
 
-*(Em verificação: cada referência será conferida antes da versão final.)*
+**Dados e catálogos**
 
-- Gaia Collaboration (2026). Artigos do Gaia Data Release 4 (conteúdo da versão, catálogo de candidatos a exoplaneta, trânsitos).
-- Kopparapu, R. K. et al. (2014). Limites da zona habitável.
-- NASA Exoplanet Archive — tabela Planetary Systems Composite Parameters.
-- Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python.
-- Schwarz, G. (1978). Critério de informação bayesiano (BIC).
+- Gaia Collaboration, Brown, A. G. A., et al. (2026). *Gaia Data Release 4: Content and Properties*. [arXiv:2612.06191](https://arxiv.org/abs/2612.06191)
+- Gaia Collaboration, Sozzetti, A., et al. (2026). *Gaia Data Release 4: The Exoplanet Candidate Catalogue*. [arXiv:2612.15775](https://arxiv.org/abs/2612.15775)
+- Sahlmann, J., et al. (2026). *Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery*. [arXiv:2612.02820](https://arxiv.org/abs/2612.02820)
+- Binnenfeld, A., et al. (2026). *Gaia Data Release 4: New transiting planet candidates and Gaia's view of known exoplanets*. [arXiv:2612.03385](https://arxiv.org/abs/2612.03385)
+- *Gaia Data Release 4: Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets* (2026). [arXiv:2612.06171](https://arxiv.org/abs/2612.06171)
+- Gaia Collaboration, Prusti, T., et al. (2016). *The Gaia mission*. A&A, 595, A1.
+- NASA Exoplanet Archive. *Planetary Systems Composite Table*. [DOI 10.26133/NEA13](https://doi.org/10.26133/NEA13), acessado em dezembro de 2026.
+
+**Métodos**
+
+- Kopparapu, R. K., et al. (2014). *Habitable Zones around Main-sequence Stars: Dependence on Planetary Mass*. ApJL, 787, L29. [DOI 10.1088/2041-8205/787/2/L29](https://doi.org/10.1088/2041-8205/787/2/L29)
+- Schwarz, G. (1978). *Estimating the Dimension of a Model*. Annals of Statistics, 6(2), 461–464.
+- Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. JMLR, 12, 2825–2830.
 
 ### Imagens
 

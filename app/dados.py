@@ -48,6 +48,13 @@ KPI = {
 }
 KPI["pct_novos"] = round(100 * KPI["novos"] / KPI["candidatos"])
 
+# Quão bem determinadas estão as massas da astrometria?
+KPI["astro_total"] = len(astro)
+KPI["astro_massa_medida"] = int(astro["massa_planeta_mjup"].notna().sum())
+_so_limite = astro["massa_planeta_mjup"].isna() & astro["m2_upper_mjup"].notna()
+KPI["astro_so_limite"] = int(_so_limite.sum())
+KPI["astro_limite_abaixo_80"] = int((_so_limite & (astro["m2_upper_mjup"] <= 80)).sum())
+
 transitos_val = cruzamento[(cruzamento["metodo"] == "Trânsito")]
 _ast = cruzamento[cruzamento["metodo"] == "Astrometria"]
 KPI["erro_periodo_pct"] = float(100 * (_ast["periodo_d"] / _ast["pl_orbper"] - 1).abs().median()) if len(_ast) else float("nan")
