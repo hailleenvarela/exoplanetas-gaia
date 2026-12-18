@@ -49,6 +49,7 @@ Um GMM foi ajustado ao log do período e ao log da massa dos planetas confirmado
 
 **Métodos**
 
+- Creevey, O. L., et al. (2023). *Gaia Data Release 3: A Golden Sample of Astrophysical Parameters*. A&A, 674, A39. [arXiv:2206.05870](https://arxiv.org/abs/2206.05870) — cor e magnitude absoluta do Sol nas bandas do Gaia.
 - Kopparapu, R. K., et al. (2014). *Habitable Zones around Main-sequence Stars: Dependence on Planetary Mass*. ApJL, 787, L29. [DOI 10.1088/2041-8205/787/2/L29](https://doi.org/10.1088/2041-8205/787/2/L29)
 - Schwarz, G. (1978). *Estimating the Dimension of a Model*. Annals of Statistics, 6(2), 461–464.
 - Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. JMLR, 12, 2825–2830.

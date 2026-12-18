@@ -42,6 +42,8 @@ Detalhes, limitações e referências estão na página **Metodologia** do app.
 ## Estrutura
 
 ```
+exogaia/     fórmulas físicas (fisica.py), num lugar só
+tests/       testes das fórmulas contra Sol, Terra e Júpiter
 scripts/     coleta de dados (consultas ADQL) e preparação do app
 notebooks/   EDA, validação e modelo de populações
 dados/       metadados/ e processados/ (brutos/ fica fora do git)
@@ -61,6 +63,9 @@ python3 scripts/02_baixar_candidatos.py
 python3 scripts/03_baixar_detalhes.py
 python3 scripts/04_baixar_estrela_dr3.py
 # depois, rodar os notebooks 01, 02 e 03 em ordem
+
+# Testes das fórmulas físicas
+python3 -m pytest
 
 # App
 python3 scripts/05_preparar_app.py

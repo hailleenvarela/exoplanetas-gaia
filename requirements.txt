@@ -6,6 +6,7 @@ astropy
 plotly
 scikit-learn
 jupyter
+pytest
 
 # App e publicação
 shiny

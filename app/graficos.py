@@ -16,6 +16,10 @@ EIXO_MASSA = dict(type="log", range=[np.log10(1e-4), np.log10(3e3)],
                   ticktext=["0,001", "0,01", "0,1", "1", "10", "100", "1.000"],
                   title="Massa do planeta (M<sub>J</sub>)")
 TEFF_SOL = 5772.0
+# O Sol nas bandas do Gaia, estimado a partir de análogos solares
+# (Creevey et al. 2023, Gaia DR3 Golden Sample, seção 10.3)
+BP_RP_SOL = 0.818
+MG_SOL = 4.614
 LIMITE_ESTRELA_MJUP = 80  # abaixo disso não há fusão de hidrogênio
 
 
@@ -94,6 +98,9 @@ def hr_observacional(metodos, so_boas_paralaxes=True):
         fig.add_trace(go.Scatter(x=g["bp_rp"], y=g["mag_abs_g"], mode="markers", name=metodo,
                                  marker=dict(size=4, opacity=0.6, color=CORES_METODO.get(metodo)),
                                  text=g["rotulo"], hovertemplate="%{text}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=[BP_RP_SOL], y=[MG_SOL], mode="markers+text", name="Sol", text=["Sol"],
+                             textposition="top center",
+                             marker=dict(symbol="star", size=14, color=CORES["destaque"])))
     fig.update_xaxes(title="Cor BP − RP (mais vermelho →)")
     fig.update_yaxes(title="Magnitude absoluta G", autorange="reversed")
     fig.update_layout(height=600)

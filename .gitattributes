@@ -1,0 +1,2 @@
+# Notebooks guardam as saídas (gráficos, imagens) e inflam a contagem de linguagens do GitHub
+*.ipynb linguist-detectable=false
