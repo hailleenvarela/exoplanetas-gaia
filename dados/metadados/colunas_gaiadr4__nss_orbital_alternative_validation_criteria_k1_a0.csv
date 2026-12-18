@@ -1,0 +1,32 @@
+column_name,datatype,unit,description
+model_type,char,,Type of the selected model (K1A0)
+periodogram_period,float,d,Period of the highest peak in the periodogram
+c_bright_raw,float,,Fraction of systems fainter than the source that belong to the bright component
+dbic_k1,float,,min(BIC K1A*H*) - BIC model
+dbic_k1_hp,float,,min(BIC K1A*H+) - BIC model
+c_bright,float,,Fraction of systems fainter than the source that belong to the bright component of the mixture model- capped in the data-poor residual tails
+reduced_chi2_with_jitter,float,,"Reduced chi2 of the model, including the jitter term in the uncertainties"
+semi_major_axis_h3,float,mas,Semi-major axis of the Keplerian in the model
+m1_origin,char,,Origin of the primary mass used to compute dark-inversion companion mass
+semi_major_axis_h3_error,float,mas,Uncertainty on the semi-major axis of the Keplerian in the scan-angle 3rd harmonics model
+spectral_range,char,,Colour-based spectral range over which the mixture model is built
+reduced_chi2_without_jitter,float,,"Reduced chi2 of the model, without the jitter term in the uncertainties"
+white_dwarf_candidate,boolean,,Whether the companion is a white dwarf candidate
+source_id,long,,Source Identifier (DR4)
+scanangle_ampl_h3_error,float,mas,Uncertainty on the amplitude of the scan-angle 3rd harmonics
+tier,char,,Tier (companion mass range) to which the companion belongs
+scanangle_ampl_h3,float,mas,Fitted amplitude of the scan-angle 3rd harmonics in the model
+dfreq_h3,double,d**-1,Frequency difference between the highest peaks in the periodogram
+periodogram_log10fap,float,,False alarm probability (log10) of the periodogram
+p_dark_raw,float,,Fraction of systems with the same magnitude shift from the main sequence
+p_dark,float,,Fraction of systems with the same magnitude shift from the main sequence
+dbic_k0,float,,min(BIC K0A*H*) - BIC model
+gold_sample,boolean,,Whether the target belongs to the gold sample
+solution_origin,char,,Origin of the solution in the archive
+gaia_candidate_id,char,,Gaia candidate ID in the format Gaia-ASOI-NNNNN
+metallicity_conditionned,boolean,,Whether the GSP-Spec metallicity has been used for this source to build the mixture model
+strict_sample,boolean,,Whether the target belongs to the strict sample
+spectral_type_eem,char,,Spectral Type from interpolation in EEM(G-Rp)
+solution_type,char,,NSS model adopted
+m2_dark,float,jupiterMass,Dark-inversion companion mass using photocentric mass function
+m1_g_rp_eem,float,solMass,Primary mass from interpolation in EEM(G-Rp)

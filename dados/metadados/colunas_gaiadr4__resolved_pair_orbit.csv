@@ -1,0 +1,59 @@
+column_name,datatype,unit,description
+pmdec,double,mas.yr**-1,Proper motion in Declination direction
+pmra_error,float,mas.yr**-1,Standard error of proper motion in Right Ascension direction
+pmdec_error,float,mas.yr**-1,Standard error of proper motion in Declination direction
+ra_error,float,mas,Standard error of Right Ascension
+dec,double,deg,Declination
+pmra,double,mas.yr**-1,Proper motion in Right Ascension direction
+dec_error,float,mas,Standard error of Declination
+rv_used_in_astrometry,float,km.s**-1,Assumed radial velocity of the source used in the astrometric solution
+ra,double,deg,Right Ascension
+parallax_bias_secondary_error,float,mas,Standard error of the parallax bias correction of the secondary
+pseudocolour_secondary,float,um**-1,Astrometrically estimated pseudocolour of the secondary
+parallax_error,float,mas,Standard error of parallax
+eccentricity_upper,float,,Upper confidence level (84th percentile) of the eccentricity
+period_upper,float,d,Upper confidence level (84th percentile) of the period
+inclination,double,deg,Orbital inclination
+period_lower,float,d,Lower confidence level (16th percentile) of the period
+eccentricity_lower,float,,Lower confidence level (16th percentile) of the eccentricity
+mass_ratio_error,float,,Standard error of Mass ratio
+parallax_bias_secondary,double,mas,Parallax bias correction of the secondary
+masses_correlation,float,,Correlation between primary and secondary masses
+pos_ascending_node,double,deg,Position angle of the ascending node
+parallax_bias_primary,double,mas,Parallax bias correction of the primary
+gof,float,,goodness of fit in the Hipparcos sense
+mass_primary_lower,float,solMass,Lower confidence level (16th percentile) of the primary mass
+semi_major_axis_upper,float,mas,Upper confidence level (84th percentile) of the semi-major axis
+phot_g_mag_primary_origin,char,,Origin of the G-band magnitude of the primary
+phot_g_mag_secondary_origin,char,,Origin of the G-band magnitude of the secondary
+mass_secondary_upper,float,solMass,Upper confidence level (84th percentile) of the secondary mass
+mass_primary_upper,float,solMass,Upper confidence level (84th percentile) of the primary mass
+pseudocolour_primary_error,float,um**-1,Standard error of the pseudocolour of the primary
+semi_major_axis,double,mas,semi-major axis of the relative orbit
+pos_ascending_node_error,float,deg,Standard error of the ascending node
+phot_g_mag_secondary_error,float,mag,Standard error of the G-band magintude of the secondary
+astrometric_jitter_secondary_error,float,mas,Astrometric jitter standard error of the secondary
+arg_periastron,double,deg,Argument of periastron
+pseudocolour_secondary_error,float,um**-1,Standard error of the pseudocolour of the secondary
+t_periastron,double,d,Periastron epoch
+period,double,d,Orbital Period
+phot_g_mag_primary_error,float,mag,Standard error of the G-band magintude of the primary
+astrometric_jitter_primary,float,mas,Astrometric jitter term of the primary
+arg_periastron_error,float,deg,Standard error of Argument of periastron
+inclination_error,float,deg,Standard error of Orbital inclination
+astrometric_jitter_secondary,float,mas,Astrometric jitter term of the secondary
+t_periastron_error,float,d,Standard error of Periastron epoch
+pseudocolour_primary,float,um**-1,Astrometrically estimated pseudocolour of the primary
+eccentricity,double,,eccentricity
+astrometric_jitter_primary_error,float,mas,Astrometric jitter standard error of the primary
+mass_secondary_lower,float,solMass,Lower confidence level (16th percentile) of the secondary mass
+semi_major_axis_lower,float,mas,Lower confidence level (16th percentile) of the semi-major axis
+flag,char,,Flag on the orbit quality
+mass_primary,float,solMass,Primary mass
+mass_ratio,double,,Mass ratio
+mass_secondary,float,solMass,Secondary mass
+parallax,double,mas,Parallax
+phot_g_mag_primary,float,mag,G-band magnitude of the primary
+phot_g_mag_secondary,float,mag,G-band magnitude of the secondary
+source_id,long,,Source Identifier for the primary source
+source_id_secondary,long,,Source Identifier for the secondary source

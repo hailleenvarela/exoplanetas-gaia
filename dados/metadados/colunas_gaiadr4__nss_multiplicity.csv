@@ -1,0 +1,5 @@
+column_name,datatype,unit,description
+related_sources,long,,Identifiers of related sources
+number_of_pairs,int,,Number of pairs
+source_id,long,,Source Identifier
+solution_id,long,,Solution identifier

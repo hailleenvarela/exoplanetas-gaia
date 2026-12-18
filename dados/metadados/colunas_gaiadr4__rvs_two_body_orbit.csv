@@ -1,0 +1,22 @@
+column_name,datatype,unit,description
+center_of_mass_velocity,float,km.s**-1,Radial velocity of the centre of mass
+semi_amplitude_primary,float,km.s**-1,Semi-amplitude of the centre of mass
+rv_nb_combined_transits,int,,number of combined transits
+source_id,long,,Source Identifier
+eccentricity_error,float,,Standard error of eccentricity
+arg_periastron,double,deg,Argument of periastron
+center_of_mass_velocity_error,float,km.s**-1,Standard error of the velocity of the centre of mass
+period,double,d,Orbital period
+center_of_mass_vel_semi_ampl_corr,float,,Correlation between the velocity and the semi-amplitude of the centre of mass
+eccentricity,double,,Eccentricity of the orbit
+inclination_error,float,deg,Standard error of orbital inclination
+max_line_integral_error,float,,Standard error of the maximum line integral
+inclination,double,deg,Orbital inclination
+arg_periastron_error,float,deg,Standard error of argument of periastron
+max_line_integral,float,,Maximum line integral
+solution_id,long,,Solution Identifier
+semi_amplitude_primary_error,float,km.s**-1,Standard error on the semi-amplitude of the centre of mass
+t_periastron_error,float,d,Standard error on periastron epoch
+rv_nb_deblended_transits,int,,number of valid transits that have undergone deblending
+t_periastron,double,d,Periastron epoch
+period_error,float,d,Standard error of the orbital period

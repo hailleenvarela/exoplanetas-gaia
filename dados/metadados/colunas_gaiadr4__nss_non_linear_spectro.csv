@@ -1,0 +1,43 @@
+column_name,datatype,unit,description
+correlations,float,,Vector form of the upper triangle of the correlation matrix
+solution_type,char,,NSS model adopted
+subtype,char,,NSS model sub-type. Bit index as text
+velocity_scan_angle_sine1_error,float,km.s**-1,Standard error of fitted sine value of the RV scan angle model
+velocity_offset_error,float,km.s**-1,Standard error of yIntercept
+n_edge_observations,int,,The number of observations at the edge to be discarded after the splitting into 30 bins
+first_derivative_velocity_error,float,km.s**-1.d**-1,Standard error of First order derivative of the velocity
+mean_velocity,double,km.s**-1,Mean velocity
+efficiency,float,,Significance of the solution (i.e. how worth keeping a model is)
+velocity_scan_angle_cosine2_error,float,km.s**-1,Standard error of fitted cosine value of the RV double scan angle model
+second_derivative_velocity_error,float,km.s**-1.d**-2,Standard error of Second order derivative of the velocity
+f_statistics,float,,An F-statistic between the solution chi-square and the variance of Vrads
+second_derivative_velocity,double,km.s**-1.d**-2,Second order derivative of the velocity
+fourth_derivative_velocity_error,float,km.s**-1.d**-4,Standard error of Fourth order derivative of the velocity
+velocity_scan_angle_sine1,double,km.s**-1,Fitted sine value of the radial velocity scan angle model
+velocity_scan_angle_sine2_error,float,km.s**-1,Standard error of fitted sine value of the RV double scan angle model
+source_id,long,,Source Identifier
+sb2_orth_corr_coeff,float,,The orthogonal correlation coefficient V2 vs V1 (only double lined solutions)
+additive_noise_primary,double,km.s**-1,Additive noise for the primary
+degree_of_trend,int,,the degree of the trend
+obj_func_value,float,,Value of the objective function at the solution
+velocity_offset,double,km.s**-1,y Intercept of the fitted line V2 = f(V1)
+velocity_secondary_rms,double,km.s**-1,RMS of the secondary velocity
+bit_index,long,,Boolean mask for the fields in the correlation matrix
+flags,long,,Quality flags for the achieved NSS solution
+velocity_scan_angle_sine2,double,km.s**-1,Fitted sine value of the radial velocity double scan angle model
+velocity_primary_rms,double,km.s**-1,RMS of the primary velocity
+rv_n_obs_primary,int,,Total number of radial velocities considered for the primary
+largest_gap_in_pseudo_phase,double,,the width of the largest gap in the pseudo phase (time / time baseline)
+velocity_scan_angle_cosine1_error,float,km.s**-1,Standard error of fitted cosine value of the RV scan angle model
+rv_n_good_obs_primary,int,,Total number of radial velocities actually used for the primary
+velocity_scan_angle_cosine1,double,km.s**-1,Fitted cosine value of the radial velocity scan angle model
+gof,float,,Goodness of fit in the Hipparcos sense
+n_sucessive_empty_bins,int,,Split Vrads into 30 bins and count the number of successive empty bins
+solution_id,long,,Solution Identifier
+additive_noise_secondary,double,km.s**-1,Additive noise for the secondary
+velocity_scan_angle_cosine2,double,km.s**-1,Fitted cosine value of the radial velocity double scan angle model
+mean_velocity_error,float,km.s**-1,Standard error of Mean velocity
+third_derivative_velocity,double,km.s**-1.d**-3,Third order derivative of the velocity
+fourth_derivative_velocity,double,km.s**-1.d**-4,Fourth order derivative of the velocity
+first_derivative_velocity,double,km.s**-1.d**-1,First order derivative of the velocity
+third_derivative_velocity_error,float,km.s**-1.d**-3,Standard error of Third order derivative of the velocity

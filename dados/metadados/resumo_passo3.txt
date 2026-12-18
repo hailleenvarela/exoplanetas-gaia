@@ -1,0 +1,17 @@
+
+=== Gaia DR4: detalhes dos candidatos ===
+  gaia_nss_masses.parquet: 7517 linhas, 17 colunas
+  gaia_nss_two_body_orbit.parquet: 7407 linhas, 114 colunas
+  gaia_nss_multiple_orbits.parquet: 405 linhas, 121 colunas
+  gaia_vari_planetary_transit.parquet: 1007 linhas, 7 colunas
+  gaia_source_candidatos.parquet: 9572 linhas, 13 colunas
+  tabelas de parâmetros astrofísicos encontradas: []
+  [aviso] tabela de parâmetros astrofísicos não encontrada
+
+=== Colunas de gaiadr4.dr3_neighbourhood (para o cruzamento com a NASA) ===
+source_id, dr3_source_id, magnitude_difference, angular_distance, proper_motion_propagation, probable_match
+
+=== NASA Exoplanet Archive: planetas confirmados ===
+  nasa_pscomppars.parquet: 6476 linhas, 24 colunas
+
+Arquivos salvos em: /home/hailleen/exoplanetas-gaia/dados/brutos

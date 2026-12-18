@@ -1,0 +1,35 @@
+column_name,datatype,unit,description
+correlations,float,,Vector form of the upper triangle of the correlation matrix
+solution_type,char,,NSS model adopted
+ra_error,float,mas,Standard error of right ascension
+pmra_error,float,mas.yr**-1,Standard error of proper motion in right ascension direction
+pmra,double,mas.yr**-1,Proper motion in right ascension direction
+pmdec_error,float,mas.yr**-1,Standard error of proper motion in declination direction
+dec_error,float,mas,Standard error of declination
+pmdec,double,mas.yr**-1,Proper motion in declination direction
+dec,double,deg,Declination
+derivative_vim_d_dec,double,mas.yr**-1,Time derivative of VIM coordinate offset in DEC
+ra,double,deg,Right ascension
+vim_d_dec_error,float,mas,Standard error of VIM coordinate offset in Dec
+efficiency,float,,Significance of the solution (i.e. how worth keeping a model is)
+solution_id,long,,Solution Identifier
+derivative_vim_d_dec_error,float,mas.yr**-1,Standard error of Time derivative of VIM coordinate offset in DEC
+astrometric_n_obs_al,int,,Total astrometric CCD observations in AL considered
+tuwe,float,,Transit unit-weight error
+rv_used,short,,Availability and use of radial velocity
+astrometric_jitter,float,mas,Uncorrelated astrometric jitter term
+significance,float,,The significance of the solution (i.e. how worth keeping a model is)
+vim_d_ra_error,float,mas,Standard error of VIM coordinate offset in RA
+obj_func_value,float,,Value of the objective function at the solution
+tuwe_uncertainty_rescaled,boolean,,Have the transit-binned uncertainties been multiplied by the TUWE?
+derivative_vim_d_ra_error,float,mas.yr**-1,Standard error of Time derivative of VIM coordinate offset  in RA
+ref_flux_g,float,'electron'.s**-1,Reference flux in the G band
+astrometric_n_good_obs_al,int,,Total astrometric CCD observations in AL actually used
+gof,float,,Goodness of fit in the Hipparcos sense
+flags,long,,Quality flags for the achieved NSS solution
+derivative_vim_d_ra,double,mas.yr**-1,Time derivative of VIM coordinate offset in RA
+parallax,double,mas,Parallax
+parallax_error,float,mas,Standard error of parallax
+source_id,long,,Source Identifier
+vim_d_dec,double,mas,VIM coordinate offset in DEC
+vim_d_ra,double,mas,VIM coordinate offset in RA

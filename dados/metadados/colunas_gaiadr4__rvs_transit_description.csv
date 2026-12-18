@@ -1,0 +1,9 @@
+column_name,datatype,unit,description
+ccd_invalid_reason,unsignedByte,,why the CCD observation is invalid
+ccd_obs_times,long,ns,array of CCD observation dates
+ccd_status,long,,the status of the CCD observation
+ccd_used_in_combine,boolean,,is the spectrum used in mean spectrum?
+is_ccd_valid,boolean,,is the CCD observation valid?
+transit_id,long,,transit identifier
+source_id,long,,source identifier
+solution_id,long,,Solution Identifier

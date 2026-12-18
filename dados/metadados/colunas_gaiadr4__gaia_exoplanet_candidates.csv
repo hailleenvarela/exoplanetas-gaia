@@ -1,0 +1,8 @@
+column_name,datatype,unit,description
+source_id,long,,Gaia DR4 source Identifier
+gaia_confirmed_id,char,,Gaia confirmed ID
+comments,char,,Additional information on the source
+gaia_candidate_id,char,,Gaia candidate ID
+known_system,char,,Common name of known exoplanet host
+origin,char,,Candidate selection criteria
+solution_type,char,,Orbital solution type

@@ -1,0 +1,92 @@
+column_name,datatype,unit,description
+pmdec_diff,float,mas.yr**-1,Difference in proper motion in declination between the secondary and the primary source
+dec_primary_error,float,mas,Standard error of declination of the primary source
+dec_offset_diff_error,float,mas,Standard error of difference of declination offsets beween the secondary and primary sources
+acceleration_ra_diff,float,mas.yr**-2,Difference in acceleration in right ascension between the secondary and the primary source
+dec_primary_offset_error,float,mas,Standard error of declination offset of the primary source
+ra_primary_error,float,mas,Standard error of right ascension of the primary source
+ra_diff_error,float,mas,Standard error on the right ascension offset between the secondary and the primary source
+derivative_acceleration_ra_diff,float,mas.yr**-3,Difference in time derivative of the acceleration (jerk) in right ascension between the secondary and the primary source
+derivative_acceleration_dec_diff,float,mas.yr**-3,Difference in time derivative of the acceleration (jerk) in declination between the secondary and the primary source
+acceleration_ra_diff_error,float,mas.yr**-2,Standard error of the difference in acceleration in right ascension
+pmra_primary_error,float,mas.yr**-1,Standard error of proper motion in right ascension direction of the primary source
+derivative_acceleration_dec_diff_error,float,mas.yr**-3,Standard error of the difference in the time derivative of the acceleration in declination
+ra_offset_diff_error,float,mas,Standard error of difference of right ascension offsets beween the secondary and primary sources
+pmdec_diff_error,float,mas.yr**-1,Standard error in the difference in proper motion in declination between the secondary and the primary source
+pmdec_primary,double,mas.yr**-1,Proper motion in declination direction of the primary source
+pmra_diff,float,mas.yr**-1,Difference in proper motion in right ascension between the secondary and the primary source
+dec_diff_error,float,mas,Standard error on the declination offset between the secondary and the primary source
+derivative_acceleration_ra_diff_error,float,mas.yr**-3,Standard error of the difference in the time derivative of the acceleration in right ascension
+ra_offset_diff,float,mas,Difference in the offsets in right ascension
+pmra_diff_error,float,mas.yr**-1,Standard error in the difference in proper motion in right ascension between the secondary and the primary source
+acceleration_dec_diff_error,float,mas.yr**-2,Standard error of the difference in acceleration in declination
+pmra_primary,double,mas.yr**-1,Proper motion in right ascension direction of the primary source
+acceleration_dec_diff,float,mas.yr**-2,Difference in acceleration in declination between the secondary and the primary source
+pmdec_primary_error,float,mas.yr**-1,Standard error of proper motion in declination direction of the primary source
+dec_offset_diff,float,mas,Difference in the offsets in declination
+ra_primary_offset_error,float,mas,Standard error of right ascension offset of the primary source
+dec_diff,float,deg,Declination offset between the secondary and the primary source
+dec_primary,double,deg,Declination of the primary source
+dec_primary_offset,float,mas,Offset in declination between the primary component and its reference position
+ra_diff,float,deg,Right ascension offset between the secondary and the primary source
+ra_primary,double,deg,Right ascension of the primary source
+ra_primary_offset,float,mas,Offset in right ascension between the primary component and its reference position
+curvature_relative_motion,double,mas**-1,Curvature of the relative motion
+derivative_acceleration_ra_primary_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration (jerk) in right ascension of the primary source
+perspective_accel_in_secondary,boolean,,Set if the input data of the secondary component has been modified to account for the perspective acceleration correction
+separation,float,mas,Angular separation at the reference epoch
+acceleration_dec_primary_error,float,mas.yr**-2,Standard error of Acceleration in DEC of the primary source
+astrometric_n_obs_al_secondary,int,,Total astrometric transit observations in AL considered for the secondary source
+acceleration_ra_primary_error,float,mas.yr**-2,Standard error of Acceleration in RA of the primary source
+acceleration_dec_primary,double,mas.yr**-2,Acceleration in DEC of the primary source
+fractional_mass_from_acceleration,double,,Fractional mass derived from the acceleration
+rv_used,short,,Availability and use of radial velocity
+obj_func_value,float,,Value of the objective function at the solution
+perspective_accel_in_primary,boolean,,Set if the input data of the primary component has been modified to account for the perspective acceleration correction
+significance_of_additional_parameters,double,,significance of parameters added in the present model
+num_used_secondary,int,,Number of used (binned CCD) along-scan transits used for the secondary source
+efficiency,float,,"The efficiency of the solution, measuring the total amount of correlation between the fitted parameters"
+total_mass_from_separation_au,double,solMass,Total mass
+correlations,float,,Vector form of the upper triangle of the correlation matrix
+secondary_inv_companion_mass_low_lim,double,solMass,Lower limit on mass of invisible companion to secondary
+delta_bic_not_retained_models,double,,Delta BIC with respect to the other (non-adopted) models
+astrometric_n_good_obs_al_primary,int,,Total astrometric transit observations in AL actually used for the primary source
+bic,double,,BIC of the solution
+num_used_primary,int,,Number of used (binned CCD) along-scan transits used for the primary source
+physical_flags,boolean,,Physical flags characterising the solution
+derivative_acceleration_dec_primary,double,mas.yr**-3,Time derivative of the accel. in DEC of the primary source
+n_outliers,int,,Number of outliers of the solution
+astrometric_jitter,float,mas,Uncorrelated astrometric jitter term
+derivative_acceleration_dec_primary_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration (jerk) in declination of the primary source
+accelerations_angle,double,deg,Angle between primary and secondary acceleration vectors at the reference epoch
+astrometric_n_obs_al_primary,int,,Total astrometric transit observations in AL considered for the primary source
+fractional_mass_from_derivative_acceleration,double,,Fractional mass derived from the derivative of the acceleration
+curvature_relative_motion_significance,double,,Significance of the relative-motion curvature
+astrometric_n_good_obs_al_secondary,int,,Total astrometric transit observations in AL actually used for the secondary source
+parallax_significance,double,,Significance of the parallax
+radius_vector_acceleration_angle,double,deg,Angle between separation vector and acceleration vector (of primary) at the reference epoch
+chi2_with_astrometric_jitter,double,,chi2 with astrometric jitter for the solution
+primary_inv_companion_mass_low_lim,double,solMass,Lower limit on mass of invisible companion to primary
+rv_primary_used_in_astrometry,double,km.s**-1,Radial velocity used for perspective acceleration correction
+tuwe_primary,double,,Transit unit-weight error for the primary
+flags,long,,Quality flags for the achieved NSS solution
+solution_id,long,,Solution Identifier
+derivative_acceleration_ra_primary,double,mas.yr**-3,Time derivative of the accel. in RA of the primary source
+gof_without_astrometric_jitter,double,,Goodness of fit without astrometric jitter
+acceleration_ra_primary,double,mas.yr**-2,Acceleration in RA of the primary source
+gof_with_astrometric_jitter,double,,Goodness of fit with astrometric jitter
+rv_secondary_used_in_astrometry,double,km.s**-1,Radial velocity used for perspective acceleration correction
+standard_dev_residual_al_primary,double,mas,Standard deviation of the AL residuals for component 1
+standard_dev_residual_al_secondary,double,mas,Standard deviation of the AL residuals for component 2
+tuwe_secondary,double,,Transit unit-weight error for the secondary
+dec_barycentre,double,deg,Barycentre declination at the reference epoch
+parallax,double,mas,Parallax of the primary source
+parallax_error,float,mas,Standard error of parallax of the primary source
+pmdec_barycentre,double,mas.yr**-1,Average proper motion of barycentre in declination
+pmra_barycentre,double,mas.yr**-1,Average proper motion of barycentre in right ascension
+position_angle,double,deg,Position angle of the secondary as seen from the primary at the reference epoch
+ra_barycentre,double,deg,Barycentre right ascension at the reference epoch
+separation_au,double,AU,Linear separation at the reference epoch
+solution_type,char,,NSS model adopted
+source_id,long,,Source Identifier for the primary source
+source_id_secondary,long,,Source Identifier for the secondary source

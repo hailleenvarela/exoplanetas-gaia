@@ -1,0 +1,122 @@
+column_name,datatype,unit,description
+ra_error,float,mas,Standard error of right ascension
+dec_error,float,mas,Standard error of declination
+pmra_error,float,mas.yr**-1,Standard error of proper motion in right ascension direction
+pmdec,double,mas.yr**-1,Proper motion in declination direction
+pmdec_error,float,mas.yr**-1,Standard error of proper motion in declination direction
+pmra,double,mas.yr**-1,Proper motion in right ascension direction
+bic,float,,Bayesian Information Criterion
+dec,double,deg,Declination
+ra,double,deg,Right ascension
+parallax,double,mas,Parallax
+semi_amplitude_secondary,double,km.s**-1,The semiamplitude of the radial velocity curve for second component of the inner system
+b_thiele_innes2,double,mas,Thiele-Innes element B for the second orbit.
+bit_index,long,,Boolean mask for the fields in the correlation matrix
+semi_amplitude_primary2_error,float,km.s**-1,Standard error of the radial velocity curve of the outer system
+n_sucessive_empty_bins,int,,Split Vrads into bins and count the number of empty bins
+first_derivative_velocity_error,float,km.s**-1.d**-1,Standard error of First order derivative of the velocity
+a_thiele_innes2_error,float,mas,Standard error of Thiele-Innes element A for the second orbit.
+semi_major_axis2_error,float,mas,Standard error of Angular semi-major axis of the photocentre for the second orbit
+obj_func_value,float,,value of the objective function at the solution
+velocity_scan_angle_sine1_error,float,km.s**-1,Standard error of fitted sine value of the RV scan angle model
+derivative_acceleration_dec_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration in DEC
+eccentricity,double,,Orbital eccentricity for the first orbit.
+period2_error,float,d,Standard error of Orbital period for the second orbit.
+solution_type,char,,"NSS model adopted, see on-line documentation for details"
+velocity_scan_angle_cosine1_error,float,km.s**-1,Standard error of fitted cosine value of the RV scan angle model
+bootstrap_probability,float,,Probability of the first period being robust to a bootstrap procedure
+largest_gap_in_phase,double,,the width of the largest gap in the phase
+sb2_orth_corr_coeff,float,,The orthogonal correlation coefficient V2 vs V1
+center_of_mass_velocity,double,km.s**-1,The velocity of the centre of mass
+flags,long,,Quality flag for the achieved NSS solution
+g_thiele_innes2_error,float,mas,Standard error of Thiele-Innes element G for the second orbit.
+eccentricity_error,float,,Standard error of Orbital eccentricity for the first orbit.
+third_derivative_velocity,double,km.s**-1.d**-3,Third order derivative of the velocity
+a_thiele_innes_error,float,mas,Standard error of Thiele-Innes element A for the first orbit
+velocity_scan_angle_sine2_error,float,km.s**-1,Standard error of fitted sine value of the RV double scan angle model
+semi_major_axis_error,float,mas,Standard error of Angular semi-major axis of the photocentre for the first orbit
+semi_amplitude_secondary_error,float,km.s**-1,Standard error of the semiamplitude of the radial velocity curve for second component of the inner system
+parallax_error,float,mas,Standard error of parallax
+velocity_scan_angle_sine2,double,km.s**-1,Fitted sine value of the radial velocity double scan angle model
+f_thiele_innes_error,float,mas,Standard error of Thiele-Innes element F for the first orbit
+n_edge_observations,int,,The number of observations at the edge
+center_of_mass_velocity_error,float,km.s**-1,Standard error of the velocity of the centre of mass
+acceleration_ra_error,float,mas.yr**-2,Standard error of Acceleration in RA
+derivative_acceleration_dec,double,mas.yr**-3,Time derivative of the accel. in DEC
+pos_ascending_node2_error,float,deg,Standard error of the ascending node for the second orbit
+velocity_scan_angle_cosine1,double,km.s**-1,Fitted cosine value of the radial velocity scan angle model
+g_thiele_innes_error,float,mas,Standard error of Thiele-Innes element G for the first orbit
+velocity_scan_angle_cosine2_error,float,km.s**-1,Standard error of fitted cosine value of the RV double scan angle model
+correlations,float,,Vector form of the upper triangle of the correlation matrix
+b_thiele_innes2_error,float,mas,Standard error of Thiele-Innes element B for the second orbit.
+t_periastron_error,float,d,Standard error of Epoch of periastron passage for the first orbit.
+fourth_derivative_velocity,double,km.s**-1.d**-4,Fourth order derivative of the velocity
+rv_used,short,,Availability and use of radial velocity
+astrometric_n_obs_al,int,,Total astrometric CCD observations in AL considered
+rv_n_good_obs_secondary,int,,Total number of radial velocities actually used for the secondary in the case of SB2
+astrometric_jitter_error,float,mas,Astrometric jitter standard error
+acceleration_ra,double,mas.yr**-2,Acceleration in RA
+first_derivative_velocity,double,km.s**-1.d**-1,First order derivative of the velocity
+rv_n_obs_secondary,int,,Total number of radial velocities considered for the secondary in the case of SB2
+semi_amplitude_primary2,double,km.s**-1,The semiamplitude of the radial velocity curve of the outer system
+n_significant_periods,int,,The number of significant peaks in the peridogram
+arg_periastron2_error,float,km.s**-1,Standard error of Argument of periastron of the outer system
+astrometric_jitter,float,mas,Uncorrelated astrometric jitter term
+solution_id,long,,Solution Identifier
+tuwe,float,,Transit unit-weight error
+inclination_error,float,deg,Standard error of Orbital inclination for the first orbit
+gof,float,,goodness of fit in the Hipparcos sense
+acceleration_dec,double,mas.yr**-2,Acceleration in DEC
+acceleration_dec_error,float,mas.yr**-2,Standard error of Acceleration in DEC
+arg_periastron_error,float,deg,Standard error of Argument of periastron
+astrometric_n_good_obs_al,int,,Total astrometric CCD observations in AL actually used
+bootstrap_probability2,float,,Probability of the second period being robust to a bootstrap procedure
+b_thiele_innes_error,float,mas,Standard error of Thiele-Innes element B for the first orbit
+conf_spectro_period,double,,the confidence of the spectro period
+degree_of_trend,int,,the degree of the trend
+derivative_acceleration_ra,double,mas.yr**-3,Time derivative of the accel. in RA
+derivative_acceleration_ra_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration in RA
+eccentricity2_error,float,,Standard error of Orbital eccentricity for the first orbit.
+efficiency,float,,Efficiency of the solution
+fourth_derivative_velocity_error,float,km.s**-1.d**-4,Standard error of Fourth order derivative of the velocity
+f_statistics,float,,An F-statistic between the solution chi-square and the variance of Vrads
+f_thiele_innes2_error,float,mas,Standard error of Thiele-Innes element F for the second orbit.
+highest_peaks_ratio,float,,The ratio of two highest significant peaks in the peridogram
+inclination2_error,float,deg,Standard error of Orbital inclination or the second orbit
+mass_function,float,solMass,The mass function of the SB1 solution
+period_error,float,d,Standard error of Orbital period for the first orbit.
+pos_ascending_node_error,float,deg,Standard error of the ascending node for the first orbit
+rv_n_good_obs_primary,int,,Total number of radial velocities actually used for the primary
+rv_n_obs_primary,int,,Total number of radial velocities considered for the primary
+second_derivative_velocity,double,km.s**-1.d**-2,Second order derivative of the velocity
+second_derivative_velocity_error,float,km.s**-1.d**-2,Standard error of Second order derivative of the velocity
+semi_amplitude_primary_error,float,km.s**-1,Standard error of the semiamplitude of the radial velocity curve for first component of the inner system
+significance,float,,The significance of the solution (i.e. how worth keeping a model is)
+third_derivative_velocity_error,float,km.s**-1.d**-3,Standard error of Third order derivative of the velocity
+t_periastron2_error,float,d,Standard error of Epoch of periastron passage for the second orbit.
+tuwe_uncertainty_rescaled,boolean,,Have the transit-binned uncertainties been multiplied by the TUWE?
+velocity_scan_angle_cosine2,double,km.s**-1,Fitted cosine value of the radial velocity double scan angle model
+velocity_scan_angle_sine1,double,km.s**-1,Fitted sine value of the radial velocity scan angle model
+arg_periastron,double,deg,Argument of periastron
+arg_periastron2,double,km.s**-1,Argument of periastron of the outer system
+a_thiele_innes,double,mas,Thiele-Innes element A for the first orbit
+a_thiele_innes2,double,mas,Thiele-Innes element A for the second orbit.
+b_thiele_innes,double,mas,Thiele-Innes element B for the first orbit
+eccentricity2,double,,Orbital eccentricity for the second orbit.
+f_thiele_innes,double,mas,Thiele-Innes element F for the first orbit
+f_thiele_innes2,double,mas,Thiele-Innes element F for the second orbit.
+g_thiele_innes,double,mas,Thiele-Innes element G for the first orbit
+g_thiele_innes2,double,mas,Thiele-Innes element G for the second orbit.
+inclination,double,deg,Orbital inclination for the first orbit
+inclination2,double,deg,Orbital inclination for the second orbit
+period,double,d,Orbital period for the first orbit.
+period2,double,d,Orbital period for the second orbit.
+pos_ascending_node,double,deg,Position angle of the ascending node for the first orbit
+pos_ascending_node2,double,deg,Position angle of the ascending node for the second orbit
+semi_amplitude_primary,double,km.s**-1,The semiamplitude of the radial velocity curve for first component of the inner system
+semi_major_axis,double,mas,Angular semi-major axis of the photocentre for the first orbit
+semi_major_axis2,double,mas,Angular semi-major axis of the photocentre for the second orbit
+source_id,long,,Source Identifier
+subtype,char,,NSS model sub-type. Bit index as text
+t_periastron,double,d,Epoch of periastron passage for the first orbit.
+t_periastron2,double,d,Epoch of periastron passage for the second orbit.

@@ -1,0 +1,60 @@
+column_name,datatype,unit,description
+dev_dec,float,mas,Declination deviation
+parallax,float,mas,Parallax
+t_periastron2_error_p,float,d,Upper error of periastron epoch of second companion
+argument_periastron2_error_m,float,rad,Lower error of argument of periastron of second companion
+eccentricity1,double,,eccentricity of first companion
+t_periastron2,double,d,Periastron epoch of second companion
+pmdec_error_m,float,mas.yr**-1,Lower error of proper motion in Declination direction
+t_periastron1_error_p,float,d,Upper error of periastron epoch of first companion
+eccentricity2,double,,eccentricity of second companion
+inclination1,double,rad,Inclination of first companion
+semi_major_axis2_error_m,float,mas,Lower error of astrometric semi-major axis of second companion
+inclination2_error_m,float,rad,Lower error of inclination of second companion
+semi_major_axis1,double,mas,Astrometric semi-major axis of first companion
+inclination1_error_p,float,rad,Upper error of inclination of first companion
+longitude_node1_error_p,float,rad,Upper error of longitude of ascending node of first companion
+source_name,char,,Common name of primary star
+longitude_node2_error_m,float,rad,Lower error of longitude of ascending node of second companion
+dev_ra_error_m,float,mas,Lower error of Right Ascension deviation
+dev_ra,float,mas,Right Ascension deviation
+eccentricity2_error_p,float,,Upper error of eccentricity of second companion
+eccentricity1_error_p,float,,Upper error of eccentricity of first companion
+semi_major_axis2,double,mas,Astrometric semi-major axis of second companion
+parallax_error_m,float,mas,Lower error of parallax
+longitude_node1,double,rad,Longitude of ascending node of first companion
+parallax_error_p,float,mas,Upper error of parallax
+argument_periastron2,double,rad,Argument of periastron of second companion
+pmra,double,mas.yr**-1,Proper motion in Right Ascension direction
+argument_periastron1_error_m,float,rad,Lower error of argument of periastron of first companion
+period2_error_m,float,d,Lower error of orbital period of second companion
+source_id,long,,Source identifier
+dev_dec_error_m,float,mas,Lower error of Declination deviation
+pmdec,double,mas.yr**-1,Proper motion in Declination direction
+t_periastron1,double,d,Periastron epoch of first companion
+period1_error_m,float,d,Lower error of orbital period of first companion
+longitude_node1_error_m,float,rad,Lower error of longitude of ascending node of first companion
+pmra_error_m,float,mas.yr**-1,Lower error of proper motion in Right Ascension direction
+argument_periastron1,double,rad,Argument of periastron of first companion
+argument_periastron1_error_p,float,rad,Upper error of argument of periastron of first companion
+argument_periastron2_error_p,float,rad,Upper error of argument of periastron of second companion
+dev_dec_error_p,float,mas,Upper error of Declination deviation
+dev_ra_error_p,float,mas,Upper error of Right Ascension deviation
+eccentricity1_error_m,float,,Lower error of eccentricity of first companion
+eccentricity2_error_m,float,,Lower error of eccentricity of second companion
+inclination1_error_m,float,rad,Lower error of inclination of first companion
+inclination2,double,rad,Inclination of second companion
+inclination2_error_p,float,rad,Upper error of inclination of second companion
+longitude_node2,double,rad,Longitude of ascending node of second companion
+longitude_node2_error_p,float,rad,Upper error of longitude of ascending node of second companion
+period1,double,d,Orbital period of first companion
+period1_error_p,float,d,Upper error of orbital period of first companion
+period2,double,d,Orbital period of second companion
+period2_error_p,float,d,Upper error of orbital period of second companion
+pmdec_error_p,float,mas.yr**-1,Upper error of proper motion in Declination direction
+pmra_error_p,float,mas.yr**-1,Upper error of proper motion in Right Ascension direction
+semi_major_axis1_error_m,float,mas,Lower error of astrometric semi-major axis of first companion
+semi_major_axis1_error_p,float,mas,Upper error of astrometric semi-major axis of first companion
+semi_major_axis2_error_p,float,mas,Upper error of astrometric semi-major axis of second companion
+t_periastron1_error_m,float,d,Lower error of periastron epoch of first companion
+t_periastron2_error_m,float,d,Lower error of periastron epoch of second companion

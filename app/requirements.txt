@@ -1,0 +1,7 @@
+shiny
+shinywidgets
+plotly
+pandas
+pyarrow
+numpy
+requests

@@ -1,0 +1,25 @@
+
+=== Ponte DR4 -> DR3 ===
+linhas: 9850
+estrelas candidatas com algum vizinho no DR3: 9571 de 9581
+estrelas com mais de um vizinho no DR3: 277
+
+probable_match:
+probable_match
+True     8929
+False     921
+
+=== Cobertura dos parâmetros da estrela (DR3) ===
+  teff_gspphot        7978 estrelas
+  logg_gspphot        7978 estrelas
+  mh_gspphot          7978 estrelas
+  distance_gspphot    7978 estrelas
+  radius_gspphot      7978 estrelas
+  radius_flame        7935 estrelas
+  mass_flame          5928 estrelas
+  lum_flame           7935 estrelas
+  age_flame           5392 estrelas
+
+Candidatos de trânsito com raio da estrela: 911 de 1007
+
+Arquivo salvo em: /home/hailleen/exoplanetas-gaia/dados/brutos/gaia_ponte_dr3_estrela.parquet

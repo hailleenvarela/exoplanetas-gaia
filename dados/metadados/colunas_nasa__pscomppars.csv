@@ -1,0 +1,400 @@
+column_name,datatype,unit,description
+st_nrvc,int,,Number of Radial Velocity Time Series
+st_nspec,int,,Number of Stellar Spectra Measurements
+pl_nnotes,int,,Number of Notes
+pl_ntranspec,int,,Number of Transmission Spectra
+pl_nespec,int,,Number of Eclipse Spectra
+pl_ndispec,int,,Number of Direct Imaging Spectra
+sy_pm,double,mas/yr,Total Proper Motion
+sy_pmerr1,double,mas/yr,Total Proper Motion Upper Unc
+sy_pmerr2,double,mas/yr,Total Proper Motion Lower Unc
+sy_pmstr,char,mas/yr,Total Proper Motion
+sy_pm_reflink,char,,Total Proper Motion Reference
+sy_pmra,double,mas/yr,Proper Motion (RA)
+sy_pmraerr1,double,,Proper Motion (RA) [mas/yr] Upper Unc
+sy_pmraerr2,double,,Proper Motion (RA) [mas/yr] Lower Unc
+sy_pmrastr,char,mas/yr,Proper Motion (RA)
+sy_pmdec,double,mas/yr,Proper Motion (Dec)
+sy_pmdecerr1,double,,Proper Motion (Dec) [mas/yr] Upper Unc
+sy_pmdecerr2,double,,Proper Motion (Dec) [mas/yr] Lower Unc
+sy_pmdecstr,char,mas/yr,Proper Motion (Dec)
+sy_plx,double,mas,Parallax
+sy_plxerr1,double,,Parallax [mas] Upper Unc
+sy_plxerr2,double,,Parallax [mas] Lower Unc
+sy_plxstr,char,mas,Parallax
+sy_plx_reflink,char,,Parallax Reference
+sy_dist,double,pc,Distance
+sy_disterr1,double,,Distance [pc] Upper Unc
+sy_disterr2,double,,Distance [pc] Lower Unc
+sy_dist_reflink,char,,Distance Refence
+sy_diststr,char,pc,Distance
+sy_bmag,double,,B (Johnson) Magnitude
+sy_bmagerr1,double,,B (Johnson) Magnitude Upper Unc
+sy_bmagerr2,double,,B (Johnson) Magnitude Lower Unc
+sy_bmagstr,char,,B (Johnson) Magnitude
+sy_bmag_reflink,char,,B (Johnson) Magnitude Reference
+sy_vmag,double,,V (Johnson) Magnitude
+sy_vmagerr1,double,,V (Johnson) Magnitude Upper Unc
+sy_vmagerr2,double,,V (Johnson) Magnitude Lower Unc
+sy_vmag_reflink,char,,V (Johnson) Magnitude Reference
+sy_vmagstr,char,,V (Johnson) Magnitude
+sy_jmag,double,,J (2MASS) Magnitude
+sy_jmagerr1,double,,J (2MASS) Magnitude Upper Unc
+sy_jmagerr2,double,,J (2MASS) Magnitude Lower Unc
+sy_jmagstr,char,,J (2MASS) Magnitude
+sy_jmag_reflink,char,,J (2MASS) Magnitude Reference
+sy_hmag,double,,H (2MASS) Magnitude
+sy_hmagerr1,double,,H (2MASS) Magnitude Upper Unc
+sy_hmagerr2,double,,H (2MASS) Magnitude Lower Unc
+sy_hmagstr,char,,H (2MASS) Magnitude
+sy_hmag_reflink,char,,H (2MASS) Magnitude Reference
+sy_kmag,double,,Ks (2MASS) Magnitude
+sy_kmagerr1,double,,Ks (2MASS) Magnitude Upper Unc
+sy_kmagerr2,double,,Ks (2MASS) Magnitude Lower Unc
+sy_kmagstr,char,,Ks (2MASS) Magnitude
+sy_kmag_reflink,char,,Ks (2MASS) Magnitude Reference
+sy_umag,double,,u (Sloan) Magnitude
+sy_umagerr1,double,,u (Sloan) Magnitude Upper Unc
+sy_umagerr2,double,,u (Sloan) Magnitude Lower Unc
+sy_umag_reflink,char,,u (Sloan) Magnitude Reference
+sy_umagstr,char,,u (Sloan) Magnitude
+sy_rmag,double,,r (Sloan) Magnitude
+sy_rmagerr1,double,,r (Sloan) Magnitude Upper Unc
+sy_rmagerr2,double,,r (Sloan) Magnitude Lower Unc
+sy_rmag_reflink,char,,r (Sloan) Magnitude Reference
+sy_rmagstr,char,,r (Sloan) Magnitude
+sy_imag,double,,i (Sloan) Magnitude
+sy_imagerr1,double,,i (Sloan) Magnitude Upper Unc
+sy_imagerr2,double,,i (Sloan) Magnitude Lower Unc
+sy_imag_reflink,char,,i (Sloan) Magnitude Reference
+sy_imagstr,char,,i (Sloan) Magnitude
+sy_zmag,double,,z (Sloan) Magnitude
+sy_zmagerr1,double,,z (Sloan) Magnitude Upper Unc
+sy_zmagerr2,double,,z (Sloan) Magnitude Lower Unc
+sy_zmag_reflink,char,,z (Sloan) Magnitude Reference
+sy_zmagstr,char,,z (Sloan) Magnitude
+sy_w1mag,double,,W1 (WISE) Magnitude
+sy_w1magerr1,double,,W1 (WISE) Magnitude Upper Unc
+sy_w1magerr2,double,,W1 (WISE) Magnitude Lower Unc
+sy_w1mag_reflink,char,,W1 (WISE) Magnitude Reference
+sy_w1magstr,char,,W1 (WISE) Magnitude
+sy_w2mag,double,,W2 (WISE) Magnitude
+sy_w2magerr1,double,,W2 (WISE) Magnitude Upper Unc
+sy_w2magerr2,double,,W2 (WISE) Magnitude Lower Unc
+sy_w2mag_reflink,char,,W2 (WISE) Magnitude Reference
+sy_w2magstr,char,,W2 (WISE) Magnitude
+sy_w3mag,double,,W3 (WISE) Magnitude
+sy_w3magerr1,double,,W3 (WISE) Magnitude Upper Unc
+sy_w3magerr2,double,,W3 (WISE) Magnitude Lower Unc
+sy_w3mag_reflink,char,,W3 (WISE) Magnitude Reference
+sy_w3magstr,char,,W3 (WISE) Magnitude
+sy_w4mag,double,,W4 (WISE) Magnitude
+sy_w4magerr1,double,,W4 (WISE) Magnitude Upper Unc
+sy_w4magerr2,double,,W4 (WISE) Magnitude Lower Unc
+sy_w4mag_reflink,char,,W4 (WISE) Magnitude Reference
+sy_w4magstr,char,,W4 (WISE) Magnitude
+sy_gmag,double,,g (Sloan) Magnitude
+sy_gmagerr1,double,,g (Sloan) Magnitude Upper Unc
+sy_gmagerr2,double,,g (Sloan) Magnitude Lower Unc
+sy_gmag_reflink,char,,g (Sloan) Magnitude Reference
+sy_gmagstr,char,,g (Sloan) Magnitude
+sy_gaiamag,double,,Gaia Magnitude
+sy_gaiamagerr1,double,,Gaia Magnitude Upper Unc
+sy_gaiamagerr2,double,,Gaia Magnitude Lower Unc
+sy_gaiamagstr,char,,Gaia Magnitude
+sy_gaiamag_reflink,char,,Gaia Magnitude Reference
+sy_tmag,double,,TESS Magnitude
+sy_tmagerr1,double,,TESS Magnitude Upper Unc
+sy_tmagerr2,double,,TESS Magnitude Lower Unc
+sy_tmagstr,char,,TESS Magnitude
+sy_tmag_reflink,char,,TESS Magnitude Reference
+pl_controv_flag,int,,Controversial Flag
+pl_orbtper_systemref,char,,Time Solnid Frame and Standard
+pl_tranmid_systemref,char,,Time Reference Frame and Standard
+st_metratio,char,,Stellar Metallicity Ratio
+st_spectype,char,,Spectral Type
+sy_kepmag,double,,Kepler Magnitude
+sy_kepmagerr1,double,,Kepler Magnitude Upper Unc
+sy_kepmagerr2,double,,Kepler Magnitude Lower Unc
+sy_kepmag_reflink,char,,Kepler Magnitude Reference
+sy_kepmagstr,char,,Kepler Magnitude
+st_spectype_reflink,char,,Spectral Type Reference
+st_rotp,double,days,Stellar Rotational Period
+st_rotperr1,double,,Stellar Rotational Period [days] Upper Unc.
+st_rotperr2,double,,Stellar Rotational Period [days] Lower Unc.
+st_rotplim,int,,Stellar Rotational Period Limit Flag
+st_rotpstr,char,days,Stellar Rotational Period
+st_rotp_reflink,char,,Stellar Rotational Period Reference
+pl_projobliq,double,deg,Projected Obliquity
+pl_projobliqerr1,double,deg,Projected Obliquity Upper Unc.
+pl_projobliqerr2,double,deg,Projected Obliquity Lower Unc.
+pl_projobliqlim,int,,Projected Obliquity Limit Flag
+pl_projobliqstr,char,deg,Projected Obliquity
+pl_projobliq_reflink,char,,Projected Obliquity Reference
+x,double,,Spatial Coordinate X
+pl_trueobliq,double,deg,True Obliquity
+pl_trueobliqerr1,double,deg,True Obliquity Upper Unc.
+y,double,,Spatial Coordinate Y
+z,double,,Spatial Coordinate Z
+pl_trueobliqerr2,double,deg,True Obliquity Lower Unc.
+htm20,int,,Spatial Index
+gaia_dr3_id,char,,Gaia DR3_ID
+gaia_dr2_id,char,,Gaia DR2_ID
+pl_trueobliqlim,int,,True Obliquity Limit Flag
+cb_flag,int,,Circumbinary Flag
+pl_trueobliq_reflink,char,,True Obliquity Reference
+pl_trueobliqstr,char,deg,True Obliquity
+sy_icmag,double,,I (Cousins) Magnitude
+sy_icmagerr1,double,,I (Cousins) Magnitude Upper Unc
+sy_icmagerr2,double,,I (Cousins) Magnitude Lower Unc
+sy_icmagstr,char,,I (Cousins) Magnitude
+pl_angseplim,double,,Angular Separation Limit Flag
+pl_angsepstr,char,mas,Angular Separation
+elat,double,deg,Ecliptic Latitude
+pl_orbper,double,days,Orbital Period
+pl_orbpererr1,double,days,Orbital Period Upper Unc.
+pl_orbpererr2,double,days,Orbital Period Lower Unc.
+pl_orbperlim,int,,Orbital Period Limit Flag
+pl_orbper_reflink,char,,Orbital Period Reference
+ra_reflink,char,,RA Reference
+pl_orbperstr,char,days,Orbital Period
+pl_orblpererr1,double,deg,Argument of Periastron Upper Unc.
+pl_orblper,double,deg,Argument of Periastron
+pl_orblpererr2,double,deg,Argument of Periastron Lower Unc.
+pl_orblperlim,int,,Argument of Periastron Limit Flag
+pl_orblperstr,char,deg,Argument of Periastron
+pl_orblper_reflink,char,,Argument of Periastron Reference
+pl_orbsmax,double,,Orbit Semi-Major Axis [au])
+pl_orbsmaxerr1,double,au,Orbit Semi-Major Axis Upper Unc.
+pl_orbsmaxerr2,double,au,Orbit Semi-Major Axis Lower Unc.
+pl_orbsmaxlim,int,,Orbit Semi-Major Axis Limit Flag
+pl_orbsmax_reflink,char,,Orbit Semi-Major Axis Reference
+pl_orbsmaxstr,char,au,Orbit Semi-Major Axis
+pl_orbincl,double,deg,Inclination
+pl_orbinclerr1,double,deg,Inclination Upper Unc.
+pl_orbinclerr2,double,deg,Inclination Lower Unc.
+pl_orbincllim,int,,Inclination Limit Flag
+pl_orbinclstr,char,deg,Inclination
+pl_orbincl_reflink,char,,Inclination Reference
+pl_orbtper,double,days,Epoch of Periastron
+pl_orbtpererr1,double,days,Epoch of Periastron Upper Unc.
+pl_orbtpererr2,double,days,Epoch of Periastron Lower Unc.
+pl_orbtperlim,int,,Epoch of Periastron Limit Flag
+pl_orbtper_reflink,char,,Epoch of Periastron Reference
+pl_orbtperstr,char,days,Epoch of Periastron
+pl_orbeccen,double,,Eccentricity
+pl_orbeccenerr1,double,,Eccentricity Upper Unc.
+pl_orbeccenerr2,double,,Eccentricity Lower Unc.
+pl_orbeccenlim,int,,Eccentricity Limit Flag
+pl_orbeccenstr,char,,Eccentricity
+pl_orbeccen_reflink,char,,Eccentricity Reference
+pl_eqt,double,K,Equilibrium Temperature
+pl_eqterr1,double,K,Equilibrium Temperature Upper Unc.
+pl_eqterr2,double,K,Equilibrium Temperature Lower Unc.
+pl_eqtlim,int,,Equilibrium Temperature Limit Flag
+pl_eqtstr,char,K,Equilibrium Temperature
+pl_eqt_reflink,char,,Equilibrium Temperature Reference
+pl_occdep,double,%,Occultation Depth
+pl_occdeperr1,double,%,Occultation Depth Upper Unc.
+pl_occdeperr2,double,%,Occultation Depth Lower Unc.
+pl_occdeplim,int,,Occultation Depth Limit Flag
+pl_occdep_reflink,char,,Occultation Depth Reference
+pl_occdepstr,char,%,Occultation Depth
+pl_insol,double,Earth Flux,Insolation Flux
+pl_insolerr1,double,Earth Flux,Insolation Flux Upper Unc.
+pl_insolerr2,double,Earth Flux,Insolation Flux Lower Unc.
+pl_insollim,int,,Insolation Flux Limit Flag
+pl_insol_reflink,char,,Insolation Flux Reference
+pl_insolstr,char,Earth Flux,Insolation Flux
+pl_dens,double,g/cm**3,Planet Density
+pl_denserr1,double,g/cm**3,Planet Density Upper Unc.
+pl_denserr2,double,g/cm**3,Planet Density Lower Unc.
+pl_denslim,int,,Planet Density Limit Flag
+pl_densstr,char,g/cm**3,Planet Density
+pl_dens_reflink,char,,Planet Density Reference
+pl_trandep,double,%,Transit Depth
+pl_trandeperr1,double,%,Transit Depth Upper Unc.
+pl_trandeperr2,double,%,Transit Depth Lower Unc.
+pl_trandeplim,int,,Transit Depth Limit Flag
+pl_trandepstr,char,%,Transit Depth
+pl_trandep_reflink,char,,Transit Depth Reference
+pl_tranmid,double,days,Transit Midpoint
+pl_tranmiderr1,double,days,Transit Midpoint Upper Unc.
+pl_tranmiderr2,double,days,Transit Midpoint Lower Unc.
+pl_tranmidlim,int,,Transit Midpoint Limit Flag
+pl_angsep_reflink,char,,Angular Separation Reference
+pl_tranmidstr,char,days,Time of Conjunction (Transit Midpoint)
+pl_tranmid_reflink,char,,Time of Conjunction (Transit Midpoint) Reference
+pl_trandur,double,hours,Transit Duration
+pl_trandurerr1,double,hours,Transit Duration Upper Unc.
+pl_trandurerr2,double,hours,Transit Duration Lower Unc.
+pl_trandurlim,int,,Transit Duration Limit Flag
+pl_trandurstr,char,hours,Transit Duration
+pl_trandur_reflink,char,,Transit Duration Reference
+pl_rvamp,double,m/s,Radial Velocity Amplitude
+pl_rvamperr1,double,m/s,Radial Velocity Amplitude Upper Unc.
+pl_rvamperr2,double,m/s,Radial Velocity Amplitude Lower Unc.
+pl_rvamplim,int,,Radial Velocity Amplitude Limit Flag
+pl_rvampstr,char,m/s,Radial Velocity Amplitude
+pl_rvamp_reflink,char,,Radial Velocity Amplitude Reference
+pl_radj,double,Jupiter Radius,Planet Radius
+pl_radjerr1,double,Jupiter Radius,Planet Radius Upper Unc.
+pl_radjerr2,double,Jupiter Radius,Planet Radius Lower Unc.
+pl_radjlim,int,,Planet Radius Limit Flag
+pl_radjstr,char,Jupiter Radius,Planet Radius
+pl_radj_reflink,char,,Planet Radius Reference
+pl_rade,double,Earth Radius,Planet Radius
+pl_radeerr1,double,Earth Radius,Planet Radius Upper Unc.
+pl_radeerr2,double,Earth Radius,Planet Radius Lower Unc.
+pl_radelim,int,,Planet Radius Limit Flag
+pl_radestr,char,Earth Radius,Planet Radius
+pl_rade_reflink,char,,Planet Radius Reference
+pl_ratror,double,,Ratio of Planet to Stellar Radius
+pl_ratrorerr1,double,,Ratio of Planet to Stellar Radius Upper Unc.
+pl_ratrorerr2,double,,Ratio of Planet to Stellar Radius Lower Unc.
+pl_ratrorlim,int,,Ratio of Planet to Stellar Radius Limit Flag
+pl_ratrorstr,char,,Ratio of Planet to Stellar Radius
+pl_ratror_reflink,char,,Ratio of Planet to Stellar Radius Reference
+pl_ratdor,double,,Ratio of Semi-Major Axis to Stellar Radius
+pl_ratdorerr1,double,,Ratio of Semi-Major Axis to Stellar Radius Upper Unc.
+pl_ratdorerr2,double,,Ratio of Semi-Major Axis to Stellar Radius Lower Unc.
+pl_ratdorlim,int,,Ratio of Semi-Major Axis to Stellar Radius Limit Flag
+pl_ratdor_reflink,char,,Ratio of Semi-Major Axis to Stellar Radius Reference
+pl_ratdorstr,char,,Ratio of Semi-Major Axis to Stellar Radius
+pl_imppar,double,,Impact Parameter
+pl_impparerr1,double,,Impact Parameter Upper Unc.
+pl_impparerr2,double,,Impact Parameter Lower Unc.
+pl_impparlim,int,,Impact Parameter Limit Flag
+pl_impparstr,char,,Impact Parameter
+pl_imppar_reflink,char,,Impact Parameter Reference
+pl_bmassj,double,Jupiter Mass,Planet Mass or Mass*sin(i)
+pl_bmassjerr1,double,,Planet Mass or Mass*sin(i) [Jupiter Mass] Upper Unc.
+pl_bmassjerr2,double,,Planet Mass or Mass*sin(i) [Jupiter Mass] Lower Unc.
+pl_bmassjlim,int,,Planet Mass or Mass*sin(i) [Jupiter Mass] Limit Flag
+pl_bmassjstr,char,Jupiter Mass,Planet Mass or Mass*sin(i)
+pl_bmassj_reflink,char,,Planet Mass or Mass*sin(i) [Jupiter Mass] Reference
+pl_bmasse,double,Earth Mass,Planet Mass or Mass*sin(i)
+pl_bmasseerr1,double,,Planet Mass or Mass*sin(i) [Earth Mass] Upper Unc.
+pl_bmasseerr2,double,,Planet Mass or Mass*sin(i) [Earth Mass] Lower Unc.
+pl_bmasselim,int,,Planet Mass or Mass*sin(i) [Earth Mass] Limit Flag
+pl_bmassestr,char,Earth Mass,Planet Mass or Mass*sin(i)
+pl_name,char,,Planet Name
+pl_letter,char,,Planet Letter
+hostname,char,,Host Name
+hd_name,char,,HD ID
+hip_name,char,,HIP ID
+tic_id,char,,TIC ID
+disc_pubdate,char,,Discovery Publication Date
+disc_year,int,,Discovery Year
+discoverymethod,char,,Discovery Method
+disc_locale,char,,Discovery Locale
+disc_facility,char,,Discovery Facility
+disc_instrument,char,,Discovery Instrument
+disc_telescope,char,,Discovery Telescope
+disc_refname,char,,Discovery Reference
+ra,double,deg,RA [decimal]
+rastr,char,sexagesimal,RA
+dec,double,deg,Dec [decimal]
+decstr,char,sexagesimal,Dec
+glon,double,deg,Galactic Longitude
+glat,double,deg,Galactic Latitude
+pl_angsep,double,mas,Angular Separation
+pl_angseperr1,double,mas,Angular Separation Upper Unc
+pl_angseperr2,double,mas,Angular Separation Lower Unc
+elon,double,deg,Ecliptic Longitude
+pl_bmasse_reflink,char,,Planet Mass or Mass*sin(i) [Earth Mass] Reference
+pl_bmassprov,char,,Planet Mass or Mass*sin(i) Provenance
+st_teff,double,K,Stellar Effective Temperature
+st_tefferr1,double,K,Stellar Effective Temperature Upper Upper Unc.
+st_tefferr2,double,K,Stellar Effective Temperature Lower Lower Unc.
+st_tefflim,int,,Stellar Effective Temperature Limit Flag
+st_teff_reflink,char,,Stellar Effective Temperature Reference
+st_teffstr,char,K,Stellar Effective Temperature
+st_met,double,dex,Stellar Metallicity
+st_meterr1,double,dex,Stellar Metallicity Upper Unc.
+st_meterr2,double,dex,Stellar Metallicity Lower Unc.
+st_metlim,int,,Stellar Metallicity Limit Flag
+st_metstr,char,dex,Stellar Metallicity
+st_met_reflink,char,,Stellar Metallicity Reference
+st_radv,double,km/s,Systemic Radial Velocity
+st_radverr1,double,km/s,Systemic Radial Velocity Upper Unc.
+st_radverr2,double,km/s,Systemic Radial Velocity Lower Unc.
+st_radvlim,int,,Systemic Radial Velocity Limit Flag
+st_radvstr,char,km/s,Systemic Radial Velocity
+st_radv_reflink,char,,Systemic Radial Velocity Reference
+st_vsin,double,km/s,Stellar Rotational Velocity
+st_vsinerr1,double,,Stellar Rotational Velocity [km/s] Upper Unc.
+st_vsinerr2,double,,Stellar Rotational Velocity [km/s] Lower Unc.
+st_vsinlim,int,,Stellar Rotational Velocity Limit Flag
+st_vsinstr,char,km/s,Stellar Rotational Velocity
+st_vsin_reflink,char,,Stellar Rotational Velocity Reference
+st_lum,double,log(Solar),Stellar Luminosity
+st_lumerr1,double,log(Solar),Stellar Luminosity Upper Unc.
+st_lumerr2,double,log(Solar),Stellar Luminosity Lower Unc.
+st_lumlim,int,,Stellar Luminosity Limit Flag
+st_lumstr,char,log(Solar),Stellar Luminosity
+st_lum_reflink,char,,Stellar Luminosity Reference
+st_logg,double,log10(cm/s**2),Stellar Surface Gravity
+st_loggerr1,double,log10(cm/s**2),Stellar Surface Gravity Upper Unc.
+st_loggerr2,double,log10(cm/s**2),Stellar Surface Gravity Lower Unc.
+st_logglim,int,,Stellar Surface Gravity Limit Flag
+st_loggstr,char,log10(cm/s**2),Stellar Surface Gravity
+st_logg_reflink,char,,Stellar Surface Gravity Reference
+st_age,double,Gyr,Stellar Age
+st_ageerr1,double,Gyr,Stellar Age Upper Unc.
+st_ageerr2,double,Gyr,Stellar Age Lower Unc.
+st_agelim,int,,Stellar Age Limit Flag
+st_agestr,char,Gyr,Stellar Age
+st_age_reflink,char,,Stellar Age Reference
+st_mass,double,Solar mass,Stellar Mass
+st_masserr1,double,Solar mass,Stellar Mass Upper Unc.
+st_masserr2,double,Solar mass,Stellar Mass Lower Unc.
+st_masslim,int,,Stellar Mass Limit Flag
+st_mass_reflink,char,,Stellar Mass Reference
+st_massstr,char,Solar mass,Stellar Mass
+st_dens,double,g/cm**3,Stellar Density
+st_denserr1,double,g/cm**3,Stellar Density Upper Unc.
+st_denserr2,double,g/cm**3,Stellar Density Lower Unc.
+st_denslim,int,,Stellar Density Limit Flag
+st_densstr,char,g/cm**3,Stellar Density
+st_dens_reflink,char,,Stellar Density Reference
+st_rad,double,Solar Radius,Stellar Radius
+st_raderr1,double,Solar Radius,Stellar Radius Upper Unc.
+st_raderr2,double,Solar Radius,Stellar Radius Lower Unc.
+st_radlim,int,,Stellar Radius Limit Flag
+st_radstr,char,Solar Radius,Stellar Radius
+st_rad_reflink,char,,Stellar Radius Refence
+ttv_flag,int,,Data show Transit Timing Variations
+ptv_flag,int,,Detected by Pulsation Timing Variations
+tran_flag,int,,Detected by Transits
+rv_flag,int,,Detected by Radial Velocity Variations
+ast_flag,int,,Detected by Astrometric Variations
+obm_flag,int,,Detected by Orbital Brightness Modulations
+micro_flag,int,,Detected by Microlensing
+etv_flag,int,,Detected by Eclipse Timing Variations
+ima_flag,int,,Detected by Imaging
+pul_flag,int,,Detected by Pulsar Timing Variations
+sy_snum,int,,Number of Stars
+sy_pnum,int,,Number of Planets
+sy_mnum,int,,Number of Moons
+st_nphot,int,,Number of Photometry Time Series
+sy_icmag_reflink,char,,I (Cousins) Magnitude Solnid
+dkin_flag,int,,Detected by Disk Kinematics
+pl_nobs_jwst_tran,int,,Number of JWST Observations - Transit
+pl_nobs_jwst_e,int,,Number of JWST Observations - Exclipse
+pl_nobs_jwst_di,int,,Number of JWST Observations - Direct Imaging
+pl_nobs_jwst_pc,int,,Number of JWST Observations - Phase Curve
+pl_tsm,double,,Transit Spectroscopy Metric
+pl_tsmerr1,double,,Transit Spectroscopy Metric
+pl_tsmerr2,double,,Transit Spectroscopy Metric
+pl_tsm_reflink,char,,Transit Spectroscopy Metric
+pl_tsm_solnid,char,,Transit Spectroscopy Metric
+pl_tsmstr,int,,Transit Spectroscopy Metric Symmetric Error
+pl_tsmlim,int,,Transit Spectroscopy Metric Limit
+pl_esm,double,,Emission Spectroscopy Metric
+pl_esmerr1,double,,Emission Spectroscopy Metric
+pl_esmerr2,double,,Emission Spectroscopy Metric
+pl_esm_reflink,char,,Emission Spectroscopy Metric
+pl_esm_solnid,char,,Emission Spectroscopy Metric
+pl_esmstr,int,,Emission Spectroscopy Metric Symmetric Error
+pl_esmlim,int,,Emission Spectroscopy Metric Limit

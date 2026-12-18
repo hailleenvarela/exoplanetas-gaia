@@ -1,0 +1,50 @@
+# Metodologia
+
+### Dados
+
+- **Candidatos:** tabela `gaiadr4.gaia_exoplanet_candidates` do ESA Gaia Archive (Gaia DR4, publicado em 2 de dezembro de 2026), com 9.595 candidatos. Detalhes de cada um vêm de `nss_masses` (massas), `nss_two_body_orbit` e `nss_multiple_orbits` (órbitas), `vari_planetary_transit` (trânsitos) e `gaia_source` (posição, paralaxe, brilho).
+- **Parâmetros das estrelas** (raio, temperatura, luminosidade): Gaia DR3 (`astrophysical_parameters`), ligados ao DR4 pela tabela `gaiadr4.dr3_neighbourhood`, já que o DR4 não publica esses parâmetros.
+- **Planetas confirmados:** tabela `pscomppars` do NASA Exoplanet Archive, com o `gaia_dr4_id` publicado pelo arquivo em 11 de dezembro de 2026.
+- Os dados foram baixados por consultas ADQL e processados em notebooks Python (código no repositório do projeto).
+
+### Cruzamentos
+
+- **DR4 → DR3:** usamos o vizinho marcado como `probable_match`; sem ele, o mais próximo, com o caso marcado como incerto.
+- **Gaia → NASA:** pelo `gaia_dr4_id` da NASA; quando falta, pela ponte DR3 e pelo nome do sistema. Nos 760 planetas que podiam ser ligados pelos dois caminhos, a ponte DR3 chegou à mesma estrela do cruzamento oficial em 760 casos.
+- **Mesmo planeta:** mesma estrela e período dentro de ±25%.
+
+### Grandezas calculadas
+
+- **Distância:** inverso da paralaxe (só paralaxes positivas); quando a `gaia_source` não traz paralaxe, usamos a da solução orbital.
+- **Massa do planeta:** `m2` do Gaia, convertida para massas de Júpiter; quando só existe o percentil 84, mostramos como limite superior.
+- **Raio dos planetas em trânsito:** raio da estrela × √(profundidade do trânsito).
+- **Semieixo maior:** terceira lei de Kepler, a partir do período e das massas.
+- **Insolação:** luminosidade da estrela ÷ (semieixo)².
+- **Zona habitável:** limites de Kopparapu et al. (2014), válidos para estrelas de 2.600 a 7.200 K.
+
+### Populações (modelo de mistura gaussiana)
+
+Um GMM foi ajustado ao log do período e ao log da massa dos planetas confirmados; o número de populações (7) foi escolhido pelo critério BIC. Os candidatos do Gaia com massa medida foram projetados no modelo: a população mais provável e a densidade do modelo naquele ponto. "Território novo" significa densidade abaixo do percentil 5 dos próprios planetas confirmados.
+
+### Limitações
+
+- **Candidato não é planeta confirmado.** Parte dos candidatos deve se revelar estrela binária ou anã marrom.
+- **Planeta ou anã marrom:** a classificação usa as probabilidades do próprio catálogo (`exoplanet_candidate_hrd_proba`, `lowmass_candidate_hrd_proba`), com corte em 50%.
+- **Excentricidade:** as órbitas do Gaia saem mais excêntricas (mediana 0,44) que as de planetas confirmados de período longo (0,16). Parte disso provavelmente vem do ajuste de órbitas com poucas medidas, não da física.
+- **Períodos longos:** órbitas mais longas que os ~5,5 anos de dados do DR4 são mal determinadas.
+- **O modelo de populações** aprende a população *observada*: regiões vazias podem ser só difíceis de observar.
+- **Extinção:** as magnitudes absolutas não foram corrigidas pela poeira interestelar.
+
+### Referências
+
+*(Em verificação: cada referência será conferida antes da versão final.)*
+
+- Gaia Collaboration (2026). Artigos do Gaia Data Release 4 (conteúdo da versão, catálogo de candidatos a exoplaneta, trânsitos).
+- Kopparapu, R. K. et al. (2014). Limites da zona habitável.
+- NASA Exoplanet Archive — tabela Planetary Systems Composite Parameters.
+- Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python.
+- Schwarz, G. (1978). Critério de informação bayesiano (BIC).
+
+### Imagens
+
+Imagens da ESA usadas com crédito, conforme a licença indicada em cada uma.

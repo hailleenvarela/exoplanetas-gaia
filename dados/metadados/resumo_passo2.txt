@@ -1,0 +1,200 @@
+
+=== gaia_exoplanet_candidates: 9595 linhas ===
+source_id únicos: 9581
+
+--- origin ---
+origin
+ExoProba                   4729
+LowmassProba               2298
+Gaia DR4                   1146
+ExoProba;PDark              798
+PDark                       161
+Gaia DR3;Gaia DR4           145
+Gaia DR3                    118
+M2Upper                      96
+LowmassProba;PDark           52
+ExoProba;Gaia DR3            31
+KnownOrbit                   16
+M2Upper;PDark                 3
+ExoProba;Gaia DR3;PDark       2
+
+--- solution_type ---
+solution_type
+Orbital                                                              5026
+planetary transit                                                    1095
+OrbitalPoorlyConstrained                                             1067
+OrbitalAlternative                                                    935
+Orbital;OrbitalAlternative                                            571
+OrbitalAlternativeAcceleration                                        224
+OrbitalAlternativeJerk                                                150
+DR3 planetary transit;planetary transit                               144
+OrbitalAlternative;OrbitalPoorlyConstrained                            77
+DR3 planetary transit                                                  70
+SB1                                                                    44
+Orbital;SB1                                                            34
+DR3 Orbital                                                            31
+OrbitalAlternativeMultiple                                             22
+DR3 Orbital;Orbital                                                    20
+AstroSpectroSB1                                                        14
+Orbital;SB2                                                            10
+DR3 SB1                                                                 9
+OrbitalPoorlyConstrained;SB1                                            7
+OrbitalAlternativeAcceleration;SB1                                      7
+DR3 OrbitalTargetedSearch                                               6
+DR3 OrbitalTargetedSearchValidated;Orbital                              4
+OrbitalPoorlyConstrained;SB2                                            3
+OrbitalAlternativeJerk;SB1                                              3
+OrbitalAlternative;SB2                                                  2
+OrbitalAlternative;SB1                                                  2
+Orbital;SB1;OrbitalAlternative                                          2
+DR3 Orbital;Orbital;OrbitalAlternative                                  2
+DR3 OrbitalTargetedSearchValidated                                      2
+DR3 OrbitalTargetedSearchValidated;OrbitalAlternativeAcceleration       2
+DR3 OrbitalTargetedSearch;OrbitalAlternativeJerk                        1
+OrbitalAlternative;OrbitalAlternativeAcceleration                       1
+DR3 OrbitalTargetedSearchValidated;OrbitalAlternativeJerk               1
+DR3 OrbitalTargetedSearch;Orbital                                       1
+DR3 OrbitalTargetedSearch;OrbitalAlternative                            1
+DR3 SB1;SB1                                                             1
+DR3 Orbital;OrbitalAlternativeJerk                                      1
+OrbitalAlternativeAcceleration;SB2                                      1
+OrbitalAlternative;OrbitalAlternative;SB1                               1
+EclipsingSpectroSB2;Orbital                                             1
+
+--- comments ---
+comments
+<NA>                      9438
+REJECTED                    87
+SB2                         26
+REVIEW                      12
+SPURIOUS                     3
+SB2?                         1
+Gaia-RVOI-00058              1
+DIB                          1
+Gaia-RVOI-00060              1
+Gaia-RVOI-00061              1
+Gaia-ASOI-07744              1
+Gaia-RVOI-00047              1
+Gaia-RVOI-00050              1
+Gaia-ASOI-07743              1
+Gaia-RVOI-00049              1
+Gaia-ASOI-07856              1
+Gaia-ASOI-07741              1
+Gaia-RVOI-00001              1
+Gaia-ASOI-05479              1
+Gaia-ASOI-07187              1
+Gaia-RVOI-00052              1
+REVIEW;Gaia-RVOI-00055       1
+Gaia-ASOI-07740              1
+Gaia-TROI-00466              1
+Gaia-RVOI-00048              1
+SIB                          1
+Gaia-ASOI-07742              1
+Gaia-ASOI-08221              1
+SB1                          1
+Gaia-RVOI-00059              1
+Gaia-ASOI-07739              1
+Gaia-TROI-00552              1
+Gaia-RVOI-00057              1
+Gaia-ASOI-07745              1
+
+--- origem x tipo de solução ---
+origin                                                             ExoProba  ExoProba;Gaia DR3  ExoProba;Gaia DR3;PDark  ExoProba;PDark  Gaia DR3  Gaia DR3;Gaia DR4  Gaia DR4  KnownOrbit  LowmassProba  LowmassProba;PDark  M2Upper  M2Upper;PDark  PDark   All
+solution_type                                                                                                                                                                                                                                                    
+AstroSpectroSB1                                                           0                  0                        0               0         0                  0         7           0             0                   0        7              0      0    14
+DR3 Orbital                                                               0                  0                        0               0        31                  0         0           0             0                   0        0              0      0    31
+DR3 Orbital;Orbital                                                       0                 20                        0               0         0                  0         0           0             0                   0        0              0      0    20
+DR3 Orbital;Orbital;OrbitalAlternative                                    0                  0                        2               0         0                  0         0           0             0                   0        0              0      0     2
+DR3 Orbital;OrbitalAlternativeJerk                                        0                  1                        0               0         0                  0         0           0             0                   0        0              0      0     1
+DR3 OrbitalTargetedSearch                                                 0                  0                        0               0         6                  0         0           0             0                   0        0              0      0     6
+DR3 OrbitalTargetedSearch;Orbital                                         0                  1                        0               0         0                  0         0           0             0                   0        0              0      0     1
+DR3 OrbitalTargetedSearch;OrbitalAlternative                              0                  1                        0               0         0                  0         0           0             0                   0        0              0      0     1
+DR3 OrbitalTargetedSearch;OrbitalAlternativeJerk                          0                  1                        0               0         0                  0         0           0             0                   0        0              0      0     1
+DR3 OrbitalTargetedSearchValidated                                        0                  0                        0               0         2                  0         0           0             0                   0        0              0      0     2
+DR3 OrbitalTargetedSearchValidated;Orbital                                0                  4                        0               0         0                  0         0           0             0                   0        0              0      0     4
+DR3 OrbitalTargetedSearchValidated;OrbitalAlternativeAcceleration         0                  2                        0               0         0                  0         0           0             0                   0        0              0      0     2
+DR3 OrbitalTargetedSearchValidated;OrbitalAlternativeJerk                 0                  1                        0               0         0                  0         0           0             0                   0        0              0      0     1
+DR3 SB1                                                                   0                  0                        0               0         9                  0         0           0             0                   0        0              0      0     9
+DR3 SB1;SB1                                                               0                  0                        0               0         0                  1         0           0             0                   0        0              0      0     1
+DR3 planetary transit                                                     0                  0                        0               0        70                  0         0           0             0                   0        0              0      0    70
+DR3 planetary transit;planetary transit                                   0                  0                        0               0         0                144         0           0             0                   0        0              0      0   144
+EclipsingSpectroSB2;Orbital                                               0                  0                        0               0         0                  0         0           0             0                   0        1              0      0     1
+Orbital                                                                3263                  0                        0               0         0                  0         0           7          1756                   0        0              0      0  5026
+Orbital;OrbitalAlternative                                                0                  0                        0             524         0                  0         0           0             0                  47        0              0      0   571
+Orbital;SB1                                                               0                  0                        0               0         0                  0         0           0             0                   0       34              0      0    34
+Orbital;SB1;OrbitalAlternative                                            0                  0                        0               0         0                  0         0           0             0                   0        0              2      0     2
+Orbital;SB2                                                               0                  0                        0               0         0                  0         0           0             0                   0       10              0      0    10
+OrbitalAlternative                                                      493                  0                        0             196         0                  0         0           7            73                   5        0              0    161   935
+OrbitalAlternative;OrbitalAlternative;SB1                                 0                  0                        0               0         0                  0         0           0             0                   0        0              1      0     1
+OrbitalAlternative;OrbitalAlternativeAcceleration                         0                  0                        0               1         0                  0         0           0             0                   0        0              0      0     1
+OrbitalAlternative;OrbitalPoorlyConstrained                               0                  0                        0              77         0                  0         0           0             0                   0        0              0      0    77
+OrbitalAlternative;SB1                                                    0                  0                        0               0         0                  0         0           0             0                   0        2              0      0     2
+OrbitalAlternative;SB2                                                    0                  0                        0               0         0                  0         0           0             0                   0        2              0      0     2
+OrbitalAlternativeAcceleration                                          187                  0                        0               0         0                  0         0           1            36                   0        0              0      0   224
+OrbitalAlternativeAcceleration;SB1                                        0                  0                        0               0         0                  0         0           0             0                   0        7              0      0     7
+OrbitalAlternativeAcceleration;SB2                                        0                  0                        0               0         0                  0         0           0             0                   0        1              0      0     1
+OrbitalAlternativeJerk                                                  127                  0                        0               0         0                  0         0           0            23                   0        0              0      0   150
+OrbitalAlternativeJerk;SB1                                                0                  0                        0               0         0                  0         0           0             0                   0        3              0      0     3
+OrbitalAlternativeMultiple                                                3                  0                        0               0         0                  0         0           0             0                   0       19              0      0    22
+OrbitalPoorlyConstrained                                                656                  0                        0               0         0                  0         0           1           410                   0        0              0      0  1067
+OrbitalPoorlyConstrained;SB1                                              0                  0                        0               0         0                  0         0           0             0                   0        7              0      0     7
+OrbitalPoorlyConstrained;SB2                                              0                  0                        0               0         0                  0         0           0             0                   0        3              0      0     3
+SB1                                                                       0                  0                        0               0         0                  0        44           0             0                   0        0              0      0    44
+planetary transit                                                         0                  0                        0               0         0                  0      1095           0             0                   0        0              0      0  1095
+All                                                                    4729                 31                        2             798       118                145      1146          16          2298                  52       96              3    161  9595
+
+gaia_confirmed_id: 14 linhas preenchidas
+0        Gaia-6
+2154     Gaia-8
+2359    Gaia-14
+2611     Gaia-1
+2834     Gaia-7
+3240     Gaia-9
+3243     Gaia-4
+3543    Gaia-10
+4337    Gaia-11
+4516    Gaia-12
+
+known_system: 914 linhas preenchidas
+0        HD128717
+265       TOI-150
+266       WASP-54
+267        WASP-6
+268    WASP-180 A
+269         K2-29
+270       CoRoT-2
+271       Qatar-7
+272      HAT-P-62
+273      TOI-1601
+
+=== Colunas de gaiadr4.nss_masses ===
+                  column_name    unit                                                    description
+                 correlations                                                           correlations
+                       m1_ref                                         Reference for the primary mass
+           combination_method                                      Combination of NSS solutions used
+                         flag                                                                   Flag
+                    fluxratio               Flux ratio of the secondary to the primary in the G-band
+                           m2 solMass                                                 Secondary mass
+  lowmass_candidate_hrd_proba                           Brown dwarf candidate mass limit probability
+                     m1_upper solMass   Upper confidence level (84th percentile) of the primary mass
+                           m1 solMass                                                   Primary mass
+                     m2_lower solMass Lower confidence level (16th percentile) of the secondary mass
+                    source_id                                               Unique source identifier
+                     m1_lower solMass   Lower confidence level (16th percentile) of the primary mass
+              fluxratio_upper                                          Upper value of the flux ratio
+              fluxratio_lower                                          Lower value of the flux ratio
+exoplanet_candidate_hrd_proba                             Exoplanet candidate mass range probability
+                  solution_id                                                    Solution Identifier
+                     m2_upper solMass Upper confidence level (84th percentile) of the secondary mass
+
+=== Colunas de gaiadr4.vari_planetary_transit ===
+           column_name unit                       description
+        transit_period    d      Most probable transit period
+           solution_id                    Solution Identifier
+             source_id               Unique source identifier
+         transit_depth mmag                     Transit depth
+transit_reference_time    d        Mid-transit reference time
+        num_in_transit      Number of in-transit observations
+      transit_duration    d                  Transit duration
+
+Parquet salvo em: /home/hailleen/exoplanetas-gaia/dados/brutos/gaia_exoplanet_candidates.parquet

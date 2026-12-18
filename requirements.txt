@@ -1,0 +1,13 @@
+# Pipeline de dados (roda no seu computador, não no navegador)
+pandas
+pyarrow
+pyvo
+astropy
+plotly
+scikit-learn
+jupyter
+
+# App e publicação
+shiny
+shinywidgets
+requests

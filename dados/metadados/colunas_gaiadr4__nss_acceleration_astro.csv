@@ -1,0 +1,63 @@
+column_name,datatype,unit,description
+correlations,float,,Vector form of the upper triangle of the correlation matrix
+astrometric_n_obs_al,int,,Total astrometric CCD observations in AL considered
+solution_type,char,,NSS model adopted
+rv_used_in_astrometry,float,km.s**-1,Assumed radial velocity of the source used in the astrometric solution
+pmra,double,mas.yr**-1,Proper motion in right ascension direction
+dec_error,float,mas,Standard error of declination
+ra_error,float,mas,Standard error of right ascension
+pmdec,double,mas.yr**-1,Proper motion in declination direction
+pmdec_error,float,mas.yr**-1,Standard error of proper motion in declination direction
+pmra_error,float,mas.yr**-1,Standard error of proper motion in right ascension direction
+dec,double,deg,Declination
+ra,double,deg,Right ascension
+derivative_acceleration_ra_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration in RA
+astrometric_excess_noise,float,mas,Rescaled Excess noise of the source
+derivative_acceleration_ra,double,mas.yr**-3,Time derivative of the accel. in RA
+acceleration_rho_error,float,,"Standard error of the coefficient relating, at catalogue epoch, the radius vector to the acceleration"
+ruwe,float,,Renormalised unit weight error
+rv_used,short,,Availability and use of radial velocity
+derivative_acceleration_dec,double,mas.yr**-3,Time derivative of the accel. in DEC
+d_ra_var_bary,double,mas,Offset in RA of the variable star with respect to the barycentre
+astrometric_jitter,float,mas,Uncorrelated astrometric jitter term
+derivative_acceleration_dec_var,double,mas.yr**-3,Time derivative of the acceleration of the variable star in DEC
+derivative_acceleration_ra_var_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration of the variable star in RA
+pseudocolour,double,um**-1,Astrometrically determined pseudo-colour of the source
+astrometric_n_good_obs_al,int,,Total astrometric CCD observations in AL actually used
+acceleration_ra_error,float,mas.yr**-2,Standard error of Acceleration in RA
+solution_id,long,,Solution Identifier
+astrometric_sigma5d_max,float,,The longest semi-major axis of the 5-d error ellipsoid
+d_ra_var_bary_error,float,mas,Standard error of Offset in RA of the variable star with respect to the barycentre
+flux_factor_cms_vim,double,,Fcms / <Fg> flux factor
+pm_dec_var_bary,double,mas.yr**-1,Proper motion of the variable star in DEC with respect to the barycentre
+pm_ra_var_bary,double,mas.yr**-1,Proper motion of the variable star in RA with respect to the barycentre
+astrometric_chi2_al,float,,AL chi-square value
+matched_observations_used,short,,Matched FOV transits used in the AGIS solution
+flags,long,,Quality flag for the achieved NSS solution
+gof,float,,Goodness of fit in the Hipparcos sense
+derivative_acceleration_ra_var,double,mas.yr**-3,Time derivative of the acceleration of the variable star in RA
+significance,float,,The significance of the solution (i.e. how worth keeping a model is)
+obj_func_value,float,,Value of the objective function at the solution
+tuwe,float,,Transit unit-weight error
+visibility_periods_available,short,,Number of visibility periods available
+pseudocolour_error,float,um**-1,Standard error of the pseudo-colour of the source
+d_dec_var_bary,double,mas,Offset in DEC of the variable star with respect to the barycentre
+acceleration_dec,double,mas.yr**-2,Acceleration in DEC
+visibility_periods_used,short,,Number of visibility periods used
+acceleration_dec_error,float,mas.yr**-2,Standard error of Acceleration in DEC
+blended,short,,Source update flag indicating use of blended transits
+d_dec_var_bary_error,float,mas,Standard error of Offset in DEC of the variable star with respect to the barycentre
+derivative_acceleration_dec_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration in DEC
+derivative_acceleration_dec_var_error,float,mas.yr**-3,Standard error of Time derivative of the acceleration of the variable star in DEC
+efficiency,float,,Significance of the solution (i.e. how worth keeping a model is)
+flux_factor_cms_vim_error,float,,Standard error of reference flux factor
+nu_eff_used_in_astrometry,float,um**-1,Effective wavenumber of the source used in the astrometric solution
+pm_dec_var_bary_error,float,mas.yr**-1,Standard error of Proper motion of the variable star in DEC with respect to the barycentre
+pm_ra_var_bary_error,float,mas.yr**-1,Standard error of Proper motion of the variable star in RA with respect to the barycentre
+ref_flux_g,float,k'electron'.s**-1,Reference flux in the G band
+tuwe_uncertainty_rescaled,boolean,,Have the transit-binned uncertainties been multiplied by the TUWE?
+acceleration_ra,double,mas.yr**-2,Acceleration in RA
+acceleration_rho,double,,"Coefficient relating, at catalogue epoch, the radius vector to the acceleration"
+parallax,double,mas,Parallax
+parallax_error,float,mas,Standard error of parallax
+source_id,long,,Source Identifier

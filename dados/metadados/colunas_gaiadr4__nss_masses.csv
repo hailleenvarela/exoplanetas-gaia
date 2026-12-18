@@ -1,0 +1,18 @@
+column_name,datatype,unit,description
+correlations,float,,correlations
+m1_ref,char,,Reference for the primary mass
+combination_method,char,,Combination of NSS solutions used
+flag,char,,Flag
+fluxratio,float,,Flux ratio of the secondary to the primary in the G-band
+m2,float,solMass,Secondary mass
+lowmass_candidate_hrd_proba,float,,Brown dwarf candidate mass limit probability
+m1_upper,float,solMass,Upper confidence level (84th percentile) of the primary mass
+m1,float,solMass,Primary mass
+m2_lower,float,solMass,Lower confidence level (16th percentile) of the secondary mass
+source_id,long,,Unique source identifier
+m1_lower,float,solMass,Lower confidence level (16th percentile) of the primary mass
+fluxratio_upper,float,,Upper value of the flux ratio
+fluxratio_lower,float,,Lower value of the flux ratio
+exoplanet_candidate_hrd_proba,float,,Exoplanet candidate mass range probability
+solution_id,long,,Solution Identifier
+m2_upper,float,solMass,Upper confidence level (84th percentile) of the secondary mass

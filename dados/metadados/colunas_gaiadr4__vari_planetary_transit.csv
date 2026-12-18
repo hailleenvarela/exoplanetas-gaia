@@ -1,0 +1,8 @@
+column_name,datatype,unit,description
+transit_period,double,d,Most probable transit period
+solution_id,long,,Solution Identifier
+source_id,long,,Unique source identifier
+transit_depth,float,mmag,Transit depth
+transit_reference_time,double,d,Mid-transit reference time
+num_in_transit,short,,Number of in-transit observations
+transit_duration,float,d,Transit duration

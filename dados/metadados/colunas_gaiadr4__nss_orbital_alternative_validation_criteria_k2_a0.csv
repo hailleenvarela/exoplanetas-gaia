@@ -1,0 +1,30 @@
+column_name,datatype,unit,description
+dbic_k0,float,,min(BIC K0A*H*) - BIC model
+dbic_k2_hp,float,,min(BIC K2A0H+) - BIC model
+scanangle_ampl_h3,float,mas,Fitted amplitude of the scan-angle 3rd harmonics in the model
+source_id,long,,Source Identifier (DR4)
+hill_ratio,float,,Hill stability criterion
+reduced_chi2_with_jitter,float,,"Reduced chi2 of the model, including the jitter term in the uncertainties"
+scanangle_ampl_h3_error,float,mas,Uncertainty on the amplitude of the scan-angle 3rd harmonics
+semi_major_axis_h3,float,mas,Semi-major axis of the first Keplerian in the model
+mass_inner_origin,char,,Origin of the mass used for the inner companion to compute the Hill stability criterion
+periodogram_log10fap,float,,False alarm probability (log10) of the first periodogram
+model_type,char,,Type of the selected model (K2A0)
+mutual_inclination_posterior,float,,Posterior probability for the mutual inclination between both orbits.
+solution_type,char,,NSS model adopted
+mass_outer_origin,char,,Origin of the mass used for the outer companion to compute the Hill stability criterion
+semi_major_axis2_h3_error,float,mas,Uncertainty on the semi-major axis of the second Keplerian in the scan-angle 3rd harmonics model
+dbic_k1,float,,min(BIC K1A*H*) - BIC model
+solution_origin,char,,Origin of the solution in the archive
+mass_outer,float,solMass,Mass used for the outer companion to compute the Hill stability criterion
+strict_sample,boolean,,Whether the target belongs to the strict sample
+mass_inner,float,solMass,Mass used for the inner companion to compute the Hill stability criterion
+dfreq_h3,double,d**-1,Frequency difference between the highest peaks in the first periodogram
+periodogram2_log10fap,float,,False alarm probability (log10) of the second periodogram
+dbic_k1_hp,float,,min(BIC K1A*H+) - BIC model
+dfreq2_h3,double,d**-1,Frequency difference between the highest peaks in the second periodogram
+periodogram2_period,float,d,Period of the highest peak in the second periodogram
+periodogram_period,float,d,Period of the highest peak in the first periodogram
+reduced_chi2_without_jitter,float,,"Reduced chi2 of the model, without the jitter term in the uncertainties"
+semi_major_axis2_h3,float,mas,Semi-major axis of the second Keplerian in the model
+semi_major_axis_h3_error,float,mas,Uncertainty on the semi-major axis of the first Keplerian in the scan-angle 3rd harmonics model
