@@ -13,6 +13,24 @@ elipses = pd.read_parquet(PASTA / "populacoes_elipses.parquet")
 populacoes = pd.read_parquet(PASTA / "populacoes_resumo.parquet")
 cruzamento = pd.read_parquet(PASTA / "cruzamento_nasa.parquet")
 
+def _opcional(nome):
+    """Lê um parquet se ele existir (os notebooks 04 e 05 geram alguns arquivos opcionais)."""
+    arq = PASTA / nome
+    return pd.read_parquet(arq) if arq.exists() else None
+
+
+incertezas = _opcional("incertezas_candidatos.parquet")
+sel_limite = _opcional("selecao_limite.parquet")
+sel_populacoes = _opcional("selecao_populacoes.parquet")
+sel_completeza = _opcional("selecao_completeza.parquet")
+sel_resumo = _opcional("selecao_resumo.parquet")
+TEM_SELECAO = all(x is not None for x in (sel_limite, sel_populacoes, sel_completeza, sel_resumo))
+RESUMO_SEL = sel_resumo.iloc[0].to_dict() if sel_resumo is not None else {}
+
+cand = cand.drop_duplicates(["source_id", "gaia_candidate_id"]).reset_index(drop=True)
+if incertezas is not None:
+    cand = cand.merge(incertezas, on=["source_id", "gaia_candidate_id"], how="left")
+
 METODOS_PT = {
     "Transit": "Trânsito", "Radial Velocity": "Velocidade radial", "Microlensing": "Microlente",
     "Imaging": "Imagem direta", "Astrometry": "Astrometria",

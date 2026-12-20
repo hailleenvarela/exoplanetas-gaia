@@ -60,6 +60,11 @@ def br(n):
     return f"{n:,}".replace(",", ".")
 
 
+def dec(v, casas=1):
+    """Número decimal no formato brasileiro: 0,9 · 2,7."""
+    return f"{v:.{casas}f}".replace(".", ",")
+
+
 METODOS = ["Astrometria", "Trânsito", "Velocidade radial"]
 CLASSES = ["Provável planeta", "Provável anã marrom", "Incerto"]
 
@@ -153,6 +158,57 @@ pagina_nicho = ui.nav_panel(
             class_="cartao", style="margin-top:24px"),
         class_="conteudo"),
 )
+
+
+def _pagina_selecao():
+    if not D.TEM_SELECAO:
+        return None
+    r = D.RESUMO_SEL
+    pct_det = 100 * r["nasa_detectaveis"] / r["nasa_avaliaveis"]
+    comp = D.sel_completeza
+    acima = comp[comp["faixa"].str.extract(r"\(([\d.]+),", expand=False).astype(float) >= 1]
+    teto = 100 * (acima["reencontrados"].sum() / acima["planetas"].sum()) if acima["planetas"].sum() else float("nan")
+    return ui.nav_panel(
+        "O que o Gaia vê",
+        ui.div(
+            ui.h1("O Gaia vê planetas diferentes ou só olha para outro lugar?"),
+            ui.p("A astrometria mede o quanto a estrela balança em torno do centro de massa. Esse balanço cresce "
+                 "com a massa do planeta e com o tamanho da órbita, e diminui com a distância. Por isso o Gaia só "
+                 "enxerga planetas grandes em órbitas longas — e isso precisa entrar na comparação com os "
+                 "planetas já conhecidos.", class_="lead2"),
+            ui.h3("O que o Gaia consegue ver"),
+            ui.p(f"A linha amarela é a menor massa que o Gaia detecta em cada período, para uma estrela típica dos "
+                 f"candidatos ({dec(r['m_tipica_msol'])} massa solar). O limite foi medido nos próprios "
+                 "dados: é a menor assinatura detectada em cada faixa de brilho. Ela vale para uma distância só, então "
+                 "destacamos os candidatos cuja estrela está perto da distância escolhida: eles devem ficar quase "
+                 "todos acima da linha. Mova a distância e veja a região mudar.", class_="texto2"),
+            ui.input_slider("dist_sel", "Distância da estrela (parsecs)", 10, 500,
+                            int(round(r["d_tipica_pc"])), step=10, width="100%"),
+            output_widget("g_sensibilidade"),
+            ui.layout_columns(
+                ui.div(
+                    ui.h3("O limite está certo?"),
+                    ui.p("Para os planetas já conhecidos, calculamos o balanço que cada um provoca na estrela e "
+                         "conferimos se o Gaia o reencontrou. Abaixo do limite, quase nenhum; acima, o salto "
+                         f"aparece exatamente onde o limite prevê. Acima dele, o Gaia reencontrou {teto:.0f}% dos planetas "
+                         "conhecidos: o catálogo de candidatos deixa de fora parte dos planetas detectáveis, por "
+                         "cortes de qualidade.",
+                         class_="texto2"),
+                    output_widget("g_completeza"), class_="cartao"),
+                ui.div(
+                    ui.h3("A mesma mistura, vista por uma janela"),
+                    ui.p(f"Só {dec(pct_det)}% dos planetas confirmados estariam ao alcance do Gaia. "
+                         "Comparando o Gaia com esses — e não com todos —, a diferença entre as misturas de "
+                         f"populações cai de {dec(r['dvt_inteira'], 2)} para {dec(r['dvt_detectavel'], 2)} (0 = idênticas, 1 = nada em comum). O Gaia não "
+                         "achou outro tipo de planeta: achou muito mais do mesmo tipo, onde ele enxerga.",
+                         class_="texto2"),
+                    output_widget("g_mistura"), class_="cartao"),
+                col_widths=[6, 6]),
+            class_="conteudo"),
+    )
+
+
+pagina_selecao = _pagina_selecao()
 
 pagina_estrelas = ui.nav_panel(
     "Que estrelas?",
@@ -251,7 +307,7 @@ pagina_metodologia = ui.nav_panel(
 )
 
 app_ui = ui.page_navbar(
-    pagina_inicio, pagina_nicho, pagina_estrelas, pagina_zh, pagina_mapa, pagina_explorador,
+    *[p for p in (pagina_inicio, pagina_nicho, pagina_selecao) if p is not None], pagina_estrelas, pagina_zh, pagina_mapa, pagina_explorador,
     pagina_validacao, pagina_metodologia,
     title=ui.HTML("Exoplanetas <span>Gaia DR4</span>"),
     id="pagina",
@@ -281,6 +337,18 @@ def server(input, output, session):
     def g_nicho():
         return G.nicho(list(input.classes()), mostrar_limites=False,
                        mostrar_populacoes=input.populacoes())
+
+    @render_plotly
+    def g_sensibilidade():
+        return G.sensibilidade(input.dist_sel())
+
+    @render_plotly
+    def g_completeza():
+        return G.completeza()
+
+    @render_plotly
+    def g_mistura():
+        return G.mistura_populacoes()
 
     @render_plotly
     def g_hr():
@@ -330,6 +398,13 @@ def server(input, output, session):
             return pd.DataFrame()
         def fmt(v, casas=2, unidade=""):
             return "—" if pd.isna(v) else f"{v:,.{casas}f}{unidade}".replace(",", "X").replace(".", ",").replace("X", ".")
+        def pct(v):
+            return "—" if v is None or pd.isna(v) else f"{100 * v:.0f}%"
+        def intervalo(linha, base, casas, unidade):
+            lo, md, hi = (linha.get(f"{base}_p{q}") for q in (16, 50, 84))
+            if md is None or pd.isna(md):
+                return "—"
+            return f"{fmt(md, casas)} ({fmt(lo, casas)} a {fmt(hi, casas)}){unidade}"
         campos = [
             ("Sistema conhecido", l.get("known_system") if pd.notna(l.get("known_system")) else "—"),
             ("Método", l.get("metodo")), ("Situação", l.get("status_novidade")),
@@ -340,6 +415,10 @@ def server(input, output, session):
             ("Semieixo maior", fmt(l.get("semieixo_ua"), 2, " UA")),
             ("Excentricidade", fmt(l.get("eccentricity"), 2)),
             ("Zona habitável", l.get("zona_habitavel")),
+            ("Probabilidade de ser planeta", pct(l.get("p_planeta_mc"))),
+            ("Probabilidade de estar na zona habitável", pct(l.get("p_zh"))),
+            ("Insolação (68% de confiança)", intervalo(l, "insolacao", 2, " × Terra")),
+            ("Raio do planeta (68% de confiança)", intervalo(l, "raio", 2, " R_J")),
             ("Distância", fmt(l.get("distancia_pc"), 1, " pc")),
             ("Temperatura da estrela", fmt(l.get("teff_k"), 0, " K")),
             ("Massa da estrela", fmt(l.get("massa_estrela_msol"), 2, " M☉")),

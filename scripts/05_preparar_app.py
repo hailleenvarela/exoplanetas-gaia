@@ -24,11 +24,28 @@ ARQUIVOS = [
     "cruzamento_nasa.parquet",         # notebook 02
 ]
 
+# Opcionais: o app funciona sem eles, só não mostra as partes correspondentes
+OPCIONAIS = [
+    "incertezas_candidatos.parquet",   # notebook 04
+    "selecao_limite.parquet",          # notebook 05
+    "selecao_populacoes.parquet",      # notebook 05
+    "selecao_completeza.parquet",      # notebook 05
+    "selecao_resumo.parquet",          # notebook 05
+]
+
 for nome in ARQUIVOS:
     origem = ORIGEM / nome
     if not origem.exists():
         raise SystemExit(f"Falta {origem}. Rode os notebooks 01, 02 e 03 antes.")
     shutil.copy2(origem, DESTINO / nome)
     print(f"  {nome}: {origem.stat().st_size / 1e6:.1f} MB")
+
+for nome in OPCIONAIS:
+    origem = ORIGEM / nome
+    if origem.exists():
+        shutil.copy2(origem, DESTINO / nome)
+        print(f"  {nome}: {origem.stat().st_size / 1e6:.2f} MB")
+    else:
+        print(f"  {nome}: não encontrado (rode os notebooks 04 e 05 para gerar)")
 
 print(f"Dados copiados para {DESTINO}")

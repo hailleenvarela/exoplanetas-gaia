@@ -35,7 +35,21 @@ Um GMM foi ajustado ao log do período e ao log da massa dos planetas confirmado
 - **O modelo de populações** aprende a população *observada*: regiões vazias podem ser só difíceis de observar.
 - **Extinção:** as magnitudes absolutas não foram corrigidas pela poeira interestelar.
 
-### Referências
+### Incertezas (notebook 04)
+
+- **Calibração:** nos planetas conhecidos que o Gaia reencontrou, comparamos Gaia e NASA em unidades de σ. Os erros de período publicados pelo Gaia estão subestimados por um fator ~1,4.
+- **Número esperado de planetas:** soma das probabilidades de cada candidato, com incerteza da distribuição de Poisson-binomial, em vez da contagem dos que passam de 50%.
+- **Monte Carlo:** 1.000 sorteios por candidato da massa do companheiro, massa da estrela, período, luminosidade e temperatura, dentro das barras de erro (percentis 16 e 84). Daí saem as probabilidades de ser planeta e de estar na zona habitável mostradas no Explorador.
+- **Excentricidades:** teste de Lucy & Sweeney (1971): uma excentricidade só é distinguível de zero se e > 2,45 σ_e.
+
+## Viés de seleção (notebook 05)
+
+- **Assinatura astrométrica:** α = (M_p / (M★ + M_p)) · a / d. Para as órbitas do Gaia, medida diretamente pelo semieixo do fotocentro, calculado dos elementos de Thiele-Innes (Halbwachs et al. 2023).
+- **Limite de detecção:** percentil 5 das assinaturas detectadas em cada faixa de 1 magnitude G, sem diminuir para estrelas mais fracas. Janela de período: percentis 1 e 99 dos períodos detectados.
+- **Validação:** fração de planetas conhecidos reencontrados em função de α / α_mín.
+- **Comparação de populações:** distância de variação total entre a mistura de populações do Gaia e a dos planetas confirmados que o Gaia conseguiria detectar.
+
+## Referências
 
 **Dados e catálogos**
 
@@ -53,6 +67,10 @@ Um GMM foi ajustado ao log do período e ao log da massa dos planetas confirmado
 - Kopparapu, R. K., et al. (2014). *Habitable Zones around Main-sequence Stars: Dependence on Planetary Mass*. ApJL, 787, L29. [DOI 10.1088/2041-8205/787/2/L29](https://doi.org/10.1088/2041-8205/787/2/L29)
 - Schwarz, G. (1978). *Estimating the Dimension of a Model*. Annals of Statistics, 6(2), 461–464.
 - Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. JMLR, 12, 2825–2830.
+- Lucy, L. B. & Sweeney, M. A. (1971). *Spectroscopic binaries with circular orbits*. AJ, 76, 544.
+- Kipping, D. M. (2013). *Parametrizing the exoplanet eccentricity distribution with the Beta distribution*. MNRAS, 434, L51.
+- Perryman, M. et al. (2014). *Astrometric exoplanet detection with Gaia*. ApJ, 797, 14.
+- Halbwachs, J.-L. et al. (2023). *Gaia Data Release 3: Astrometric binary star processing*. A&A, 674, A9.
 
 ### Imagens
 

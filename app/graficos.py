@@ -287,3 +287,112 @@ def validacao_transitos():
     fig.update_yaxes(title="Candidatos de trânsito")
     fig.update_layout(height=380, showlegend=False)
     return fig
+
+
+# ---------------------------------------------------------------------------
+# Viés de seleção (notebook 05)
+MSOL_EM_MJUP = 1047.57
+
+
+def _alfa_limite(G):
+    """Menor assinatura detectável (μas) para uma estrela de brilho G, medida no notebook 05."""
+    lim = D.sel_limite.sort_values("G")
+    return float(np.interp(G, lim["G"], lim["alfa_min"]))
+
+
+def massa_minima_mjup(periodo_d, m_estrela_msol, dist_pc, G):
+    """Massa mínima detectável: α_min = (M_p / M★)(a / d), com a pela 3ª lei de Kepler."""
+    a_ua = np.cbrt((np.asarray(periodo_d) / 365.25) ** 2 * m_estrela_msol)
+    return _alfa_limite(G) * 1e-6 * dist_pc * m_estrela_msol / a_ua * MSOL_EM_MJUP
+
+
+def sensibilidade(dist_pc):
+    r = D.RESUMO_SEL
+    m_estrela, d_tip, g_tip = r["m_tipica_msol"], r["d_tipica_pc"], r["g_tipico"]
+    # A mesma estrela típica, levada para outra distância: fica mais fraca ou mais brilhante
+    G = g_tip + 5 * np.log10(dist_pc / d_tip)
+    p = np.logspace(np.log10(r["p_min_d"]), np.log10(r["p_max_d"]), 120)
+    m_min = massa_minima_mjup(p, m_estrela, dist_pc, G)
+
+    nasa = D.nasa.dropna(subset=["pl_orbper", "pl_bmassj"])
+    astro = D.cand[(D.cand["metodo"] == "Astrometria") & D.cand["massa_planeta_mjup"].notna()]
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=np.r_[p, p[::-1]], y=np.r_[m_min, np.full(len(p), 3e3)], fill="toself",
+                             fillcolor="rgba(242,193,78,0.10)", line=dict(width=0), hoverinfo="skip",
+                             name="Região que o Gaia enxerga"))
+    fig.add_trace(_nasa_ponto(nasa["pl_orbper"], nasa["pl_bmassj"], nasa["pl_name"]))
+    # A linha vale para UMA distância: destacamos só os candidatos com estrela perto dela (±30%)
+    perto = astro["distancia_pc"].between(dist_pc / 1.3, dist_pc * 1.3)
+    outros, sel = astro[~perto], astro[perto]
+    acima = sel["massa_planeta_mjup"] >= massa_minima_mjup(sel["periodo_d"], m_estrela, dist_pc, G)
+    fig.add_trace(go.Scatter(x=outros["periodo_d"], y=outros["massa_planeta_mjup"], mode="markers",
+                             name="Gaia DR4 — estrelas em outras distâncias", text=outros["gaia_candidate_id"],
+                             marker=dict(size=4, color=CORES["astrometria"], opacity=0.15),
+                             hovertemplate="%{text}<extra></extra>"))
+    rotulo = (f"Gaia DR4 — estrelas a {dist_pc / 1.3:.0f}–{dist_pc * 1.3:.0f} pc "
+              f"({len(sel)}; {100 * acima.mean():.0f}% acima da linha)" if len(sel)
+              else "Gaia DR4 — nenhuma estrela nessa distância")
+    fig.add_trace(go.Scatter(x=sel["periodo_d"], y=sel["massa_planeta_mjup"], mode="markers",
+                             name=rotulo, text=sel["gaia_candidate_id"],
+                             customdata=sel["distancia_pc"],
+                             marker=dict(size=7, color=CORES["astrometria"],
+                                         line=dict(width=0.5, color=CORES["fundo"])),
+                             hovertemplate="%{text}<br>P = %{x:.0f} d · M = %{y:.1f} M_J"
+                                           "<br>d = %{customdata:.0f} pc<extra></extra>"))
+    fig.add_trace(go.Scatter(x=p, y=m_min, mode="lines", name=f"Limite para uma estrela a {dist_pc:.0f} pc",
+                             line=dict(color=CORES["destaque"], width=3),
+                             hovertemplate="P = %{x:.0f} d<br>massa mínima = %{y:.1f} M_J<extra></extra>"))
+    # Referências do Sistema Solar
+    fig.add_trace(go.Scatter(x=[4332.6, 365.25], y=[1.0, 1 / 317.8], mode="markers+text",
+                             text=["Júpiter", "Terra"], textposition="middle right", name="Sistema Solar",
+                             marker=dict(symbol="star", size=13, color=CORES["texto"]),
+                             hovertemplate="%{text}<extra></extra>"))
+    fig.add_hline(y=13, line_dash="dash", line_color=CORES["texto_secundario"],
+                  annotation_text="~13 M_J: planeta / anã marrom", annotation_position="bottom right")
+    fig.update_xaxes(**EIXO_PERIODO)
+    fig.update_yaxes(**EIXO_MASSA)
+    fig.update_layout(height=680, legend=dict(orientation="h", y=-0.22, yanchor="top"), margin=dict(b=150))
+    return fig
+
+
+def mistura_populacoes():
+    t = D.sel_populacoes.copy()
+    t = t[(t["NASA — todos"] > 0) | (t["Gaia — prováveis planetas"] > 0)]
+    t["NASA inteira"] = 100 * t["NASA — todos"] / t["NASA — todos"].sum()
+    t = t.sort_values("NASA inteira", ascending=True)
+    fig = go.Figure()
+    for col, nome, cor in [("NASA inteira", "Todos os confirmados (NASA)", CORES["nasa"]),
+                           ("mistura NASA detectável (%)", "Confirmados que o Gaia conseguiria ver",
+                            CORES["texto_secundario"]),
+                           ("mistura Gaia (%)", "Prováveis planetas do Gaia", CORES["astrometria"])]:
+        fig.add_trace(go.Bar(y=t["nome_populacao"], x=t[col], name=nome, orientation="h", marker_color=cor,
+                             hovertemplate="%{y}: %{x:.0f}%<extra>" + nome + "</extra>"))
+    fig.update_layout(barmode="group", height=480, xaxis_title="% dos planetas de cada grupo",
+                      legend=dict(orientation="h", y=-0.18))
+    return fig
+
+
+def _rotulo_faixa(txt):
+    a, b = txt.strip("(]").split(", ")
+    fmt = lambda v: "∞" if v == "inf" else f"{float(v):g}".replace(".", ",")
+    return f"{fmt(a)}–{fmt(b)}"
+
+
+def completeza():
+    c = D.sel_completeza.copy()
+    c["rotulo"] = c["faixa"].map(_rotulo_faixa)
+    fig = go.Figure(go.Scatter(
+        x=c["rotulo"], y=100 * c["fração"], mode="markers+lines",
+        error_y=dict(type="data", symmetric=False, array=100 * (c["hi"] - c["fração"]),
+                     arrayminus=100 * (c["fração"] - c["lo"]), color=CORES["texto_secundario"]),
+        marker=dict(size=10, color=CORES["astrometria"]), line=dict(color=CORES["astrometria"]),
+        customdata=np.c_[c["reencontrados"], c["planetas"]],
+        hovertemplate="%{customdata[0]} de %{customdata[1]} reencontrados<extra></extra>"))
+    rotulos = list(c["rotulo"])
+    if "1–3" in rotulos:  # fronteira α = limite, entre as faixas "0,3–1" e "1–3"
+        fig.add_vline(x=rotulos.index("1–3") - 0.5, line_dash="dot", line_color=CORES["destaque"],
+                      annotation_text="limite do Gaia", annotation_position="top left")
+    fig.update_xaxes(title="Assinatura do planeta ÷ limite do Gaia (faixas)", type="category")
+    fig.update_yaxes(title="% reencontrados pelo Gaia", range=[-3, 100])
+    fig.update_layout(height=400, showlegend=False)
+    return fig
