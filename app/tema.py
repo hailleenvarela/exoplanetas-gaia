@@ -112,4 +112,8 @@ a {{ color: var(--destaque); }}
   border: 1px solid var(--borda) !important; }}
 .metodologia h3 {{ margin-top: 2rem; }}
 .metodologia p, .metodologia li {{ line-height: 1.65; color: #C4CCDC; }}
+code {{ background: var(--superficie); color: var(--destaque); border: 1px solid var(--borda);
+  border-radius: 4px; padding: 1px 5px; font-size: 0.85em; }}
+pre {{ background: var(--superficie); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; padding: 12px; }}
+pre code {{ border: none; padding: 0; color: var(--texto); }}
 """

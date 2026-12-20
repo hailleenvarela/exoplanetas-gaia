@@ -45,7 +45,7 @@ Detalhes, limitações e referências estão na página **Metodologia** do app.
 exogaia/     fórmulas físicas (fisica.py), num lugar só
 tests/       testes das fórmulas contra Sol, Terra e Júpiter
 scripts/     coleta de dados (consultas ADQL) e preparação do app
-notebooks/   EDA, validação e modelo de populações
+notebooks/   EDA, validação, populações, incertezas (Monte Carlo) e viés de seleção
 dados/       metadados/ e processados/ (brutos/ fica fora do git)
 app/         app Shiny: app.py, gráficos, tema (cores) e dados que ele lê
 ```
@@ -62,7 +62,8 @@ python3 scripts/01_explorar_tabelas.py
 python3 scripts/02_baixar_candidatos.py
 python3 scripts/03_baixar_detalhes.py
 python3 scripts/04_baixar_estrela_dr3.py
-# depois, rodar os notebooks 01, 02 e 03 em ordem
+python3 scripts/06_baixar_erros_estrela.py   # barras de erro das estrelas (para o notebook 04)
+# depois, rodar os notebooks 01 a 05 em ordem
 
 # Testes das fórmulas físicas
 python3 -m pytest
