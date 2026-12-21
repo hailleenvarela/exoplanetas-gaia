@@ -70,7 +70,7 @@ CLASSES = ["Provável planeta", "Provável anã marrom", "Incerto"]
 
 # ---------------------------------------------------------------------------
 # Página Início
-estilo_hero = (f"background-image: linear-gradient(160deg, rgba(26,35,56,0.35), rgba(11,15,26,0.6)), "
+estilo_hero = (f"background-image: linear-gradient(160deg, rgba(18,48,75,0.35), rgba(10,24,40,0.6)), "
                f"url('imagens/{IMAGENS['ceu']['arquivo']}');") if existe("ceu") else ""
 
 pops = D.populacoes.set_index("nome")
@@ -177,7 +177,7 @@ def _pagina_selecao():
                  "enxerga planetas grandes em órbitas longas — e isso precisa entrar na comparação com os "
                  "planetas já conhecidos.", class_="lead2"),
             ui.h3("O que o Gaia consegue ver"),
-            ui.p(f"A linha amarela é a menor massa que o Gaia detecta em cada período, para uma estrela típica dos "
+            ui.p(f"A linha dourada é a menor massa que o Gaia detecta em cada período, para uma estrela típica dos "
                  f"candidatos ({dec(r['m_tipica_msol'])} massa solar). O limite foi medido nos próprios "
                  "dados: é a menor assinatura detectada em cada faixa de brilho. Ela vale para uma distância só, então "
                  "destacamos os candidatos cuja estrela está perto da distância escolhida: eles devem ficar quase "

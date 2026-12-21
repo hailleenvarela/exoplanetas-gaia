@@ -318,7 +318,7 @@ def sensibilidade(dist_pc):
     astro = D.cand[(D.cand["metodo"] == "Astrometria") & D.cand["massa_planeta_mjup"].notna()]
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=np.r_[p, p[::-1]], y=np.r_[m_min, np.full(len(p), 3e3)], fill="toself",
-                             fillcolor="rgba(242,193,78,0.10)", line=dict(width=0), hoverinfo="skip",
+                             fillcolor="rgba(191,161,129,0.12)", line=dict(width=0), hoverinfo="skip",
                              name="Região que o Gaia enxerga"))
     fig.add_trace(_nasa_ponto(nasa["pl_orbper"], nasa["pl_bmassj"], nasa["pl_name"]))
     # A linha vale para UMA distância: destacamos só os candidatos com estrela perto dela (±30%)
