@@ -93,6 +93,22 @@ for nome in ["Gigantes frios", "Super-Júpiteres frios"]:
                class_="barra"),
         style="margin-bottom:18px"))
 
+# Frase da página inicial com os dois grupos, calculada dos dados
+def _anos(nome):
+    return f"~{pops.loc[nome, 'periodo_tipico_d'] / 365.25:.1f}".replace(".", ",") if nome in pops.index else "?"
+
+_com_massa = D.cand["nome_populacao"].notna()
+_nos_dois = D.cand["nome_populacao"].isin(["Gigantes frios", "Super-Júpiteres frios"])
+_pct_dois = round(100 * _nos_dois.sum() / max(_com_massa.sum(), 1))
+texto_grupos = (f"Um modelo estatístico de populações, treinado nos planetas confirmados, mostra que {_pct_dois}% "
+                f"dos candidatos do Gaia com massa medida caem em dois grupos de gigantes com órbitas de anos: "
+                f"os gigantes frios ({_anos('Gigantes frios')} anos) e os super-Júpiteres frios "
+                f"({_anos('Super-Júpiteres frios')} anos). Os dois eram raros até agora porque são difíceis de "
+                "achar por outros métodos.")
+if not {"Gigantes frios", "Super-Júpiteres frios"} <= set(pops.index):  # outro ajuste do modelo
+    texto_grupos = ("Um modelo estatístico de populações, treinado nos planetas confirmados, mostra que quase "
+                    "todos os candidatos do Gaia com massa medida caem em grupos de gigantes com órbitas de anos.")
+
 pagina_inicio = ui.nav_panel(
     "Início",
     ui.div(ui.div(
@@ -114,9 +130,7 @@ pagina_inicio = ui.nav_panel(
                    f"planetas conhecidos reencontrados pelo Gaia, período a ~{D.KPI['erro_periodo_pct']:.0f}% do da NASA"),
             col_widths=[3, 3, 3, 3]),
         ui.h2("O Gaia não achou um tipo novo de planeta. Multiplicou um tipo raro.", style="margin-top:48px"),
-        ui.p("Um modelo estatístico de populações, treinado nos planetas confirmados, mostra que quase todos os "
-             "candidatos do Gaia caem em dois grupos: gigantes de órbitas de anos, raros até agora porque "
-             "são difíceis de achar por outros métodos.", class_="lead2"),
+        ui.p(texto_grupos, class_="lead2"),
         ui.div(*destaques_pop,
                ui.div(ui.span(class_="legenda-cor", style=f"background:{CORES['nasa']}"), "Confirmados (NASA)",
                       ui.span(class_="legenda-cor", style=f"background:{CORES['astrometria']}; margin-left:20px"),
