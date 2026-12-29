@@ -60,7 +60,7 @@ KPI = {
     "candidatos": len(cand),
     "novos": int((cand["status_novidade"] == "Novo no DR4").sum()),
     "astrometria_nasa": int((nasa["discoverymethod"] == "Astrometry").sum()),
-    "provaveis_planetas": int((astro.get("classe_massa") == "Provável planeta").sum()),
+    "provaveis_planetas": int((astro.get("classe_massa") == "Provável < 20 M_J").sum()),
     "reencontrados": int((cruzamento["metodo"] == "Astrometria").sum()),
     "confirmados_nasa": len(nasa),
 }

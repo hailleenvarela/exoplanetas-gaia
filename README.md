@@ -10,12 +10,19 @@ confirmados do **NASA Exoplanet Archive**. O resultado é um app interativo feit
 ## Principais resultados
 
 - **A astrometria passa de 10 para milhares.** Em toda a história, só 10 planetas confirmados foram
-  descobertos por astrometria; o DR4 traz 2.390 candidatos classificados como prováveis planetas
-  por essa técnica.
+  descobertos por astrometria; o DR4 traz 2.390 candidatos com probabilidade ≥ 50% de o companheiro
+  ter menos de 20 massas de Júpiter (o corte do próprio catálogo, que inclui anãs marrons leves).
 - **O Gaia não achou um tipo novo de planeta: multiplicou um tipo raro.** Um modelo de mistura
-  gaussiana ajustado aos planetas confirmados mostra que os candidatos caem quase todos em duas
-  populações de gigantes de período longo (~2,6 e ~6,6 anos). Só 3% dos prováveis planetas caem
-  fora das populações conhecidas; o "território novo" de verdade é das anãs marrons (91%).
+  gaussiana ajustado aos planetas confirmados (com as massas mínimas M sin i desprojetadas) mostra
+  que os candidatos caem quase todos em dois componentes estatísticos de gigantes de período longo
+  (~2,3 e ~6,8 anos). Só 2,5% dos candidatos abaixo de 20 M_J caem fora da distribuição conhecida; o
+  "território novo" de verdade é das anãs marrons de 20 a 80 M_J (66%).
+- **Olhando pela mesma janela, a mistura é a mesma.** Só 2,7% dos planetas confirmados seriam
+  detectáveis pelo Gaia; comparando com eles, a diferença entre as misturas cai de 0,89 para 0,02.
+  O ganho está no número: ~5,5 vezes mais gigantes frios do que os conhecidos que o Gaia veria.
+- **Incertezas propagadas.** Um Monte Carlo com as barras de erro (período calibrado contra a NASA,
+  ×1,44) estima 861 ± 7 planetas abaixo de 13 M_J entre os 1.468 candidatos com massa medida, e
+  reproduz as probabilidades do catálogo (Spearman 0,95).
 - **Os dois métodos olham para estrelas diferentes.** A astrometria encontra estrelas menores, mais
   frias e próximas (~190 pc); o trânsito, estrelas parecidas com o Sol e mais distantes (~550 pc).
 - **Validação:** 59 planetas conhecidos reencontrados pela astrometria (período a ~2% do da NASA);
@@ -29,12 +36,14 @@ confirmados do **NASA Exoplanet Archive**. O resultado é um app interativo feit
    uma tabela do DR4 (resultados pedidos em CSV).
 2. **Limpeza e EDA** (`notebooks/01_eda.ipynb`): junção das tabelas, variáveis derivadas (método,
    qualidade da solução, novidade), distância, massas, raio dos planetas em trânsito, semieixo pela
-   3ª lei de Kepler, insolação e zona habitável (Kopparapu et al. 2014).
+   3ª lei de Kepler, insolação média na órbita excêntrica e limites de insolação da zona habitável (Kopparapu et al. 2014).
 3. **Validação** (`notebooks/02_aprofundamento.ipynb`): cruzamento com a NASA, massa verdadeira ×
    massa mínima, períodos e harmônicos dos trânsitos, planeta × anã marrom.
 4. **Populações** (`notebooks/03_populacoes.ipynb`): modelo de mistura gaussiana (número de
-   componentes pelo BIC) e projeção dos candidatos do Gaia.
-5. **App** (`app/`): 8 páginas, incluindo um explorador de sistemas com consulta ao vivo ao Gaia
+   componentes pelo BIC, com M sin i desprojetada) e projeção dos candidatos do Gaia.
+5. **Incertezas e viés de seleção** (`notebooks/04_incertezas.ipynb` e `05_selecao.ipynb`):
+   Monte Carlo, calibração dos erros, limite empírico de detecção e completeza.
+6. **App** (`app/`): 8 páginas, incluindo um explorador de sistemas com consulta ao vivo ao Gaia
    Archive (com tempo limite e volta aos dados salvos).
 
 Detalhes, limitações e referências estão na página **Metodologia** do app.
@@ -45,7 +54,7 @@ Detalhes, limitações e referências estão na página **Metodologia** do app.
 exogaia/     fórmulas físicas (fisica.py), num lugar só
 tests/       testes das fórmulas contra Sol, Terra e Júpiter
 scripts/     coleta de dados (consultas ADQL) e preparação do app
-notebooks/   EDA, validação, populações, incertezas (Monte Carlo) e viés de seleção
+notebooks/   EDA, validação, componentes do GMM, incertezas (Monte Carlo) e viés de seleção
 dados/       metadados/ e processados/ (brutos/ fica fora do git)
 app/         app Shiny: app.py, gráficos, tema (cores) e dados que ele lê
 ```

@@ -62,6 +62,19 @@ def test_insolacao_da_terra_e_de_jupiter():
     assert F.insolacao_terra(1.0, 5.2) == pytest.approx(0.037, abs=0.001)
 
 
+def test_insolacao_media_circular_igual_semieixo():
+    assert F.insolacao_media_terra(1.0, 1.0, 0.0) == pytest.approx(1.0)
+
+
+def test_insolacao_media_excentrica():
+    # e = 0,45: 1/√(1 − 0,2025) = 1,12
+    assert F.insolacao_media_terra(1.0, 1.0, 0.45) == pytest.approx(1.1197, abs=1e-3)
+
+
+def test_insolacao_media_excentricidade_invalida():
+    assert np.isnan(F.insolacao_media_terra(1.0, 1.0, 1.2))
+
+
 def test_assinatura_jupiter_a_10pc():
     # Clássico da literatura: Júpiter visto a 10 pc move o Sol ~500 μas
     alfa = F.assinatura_astrometrica_uas(1.0, 1.0, 5.2, 10.0)

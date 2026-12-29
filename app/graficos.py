@@ -149,7 +149,7 @@ def distancias(metodos):
 def zona_habitavel(metodos, so_planetas=False):
     df = _filtra_metodos(D.cand.dropna(subset=["insolacao_terra", "teff_k"]), metodos)
     if so_planetas:
-        df = df[(df["metodo"] != "Astrometria") | (df["classe_massa"] == "Provável planeta")]
+        df = df[(df["metodo"] != "Astrometria") | (df["classe_massa"] == "Provável < 20 M_J")]
     teff = np.linspace(2600, 7200, 200)
     b = {k: D.s_eff(teff, k) for k in D.COEF_ZH}
     fig = go.Figure()
@@ -233,7 +233,7 @@ def orbita(linha: pd.Series):
         x = np.r_[r_ext * np.cos(t), r_int * np.cos(t[::-1])]
         y = np.r_[r_ext * np.sin(t), r_int * np.sin(t[::-1])]
         fig.add_trace(go.Scatter(x=x, y=y, fill="toself", fillcolor="rgba(59,178,115,0.30)",
-                                 line=dict(width=0), name="Zona habitável conservadora", hoverinfo="skip"))
+                                 line=dict(width=0), name="Zona habitável conservadora (insolação)", hoverinfo="skip"))
         alcance = max(alcance, r_ext * 1.2)
 
     for r, nome in [(1.0, "órbita da Terra"), (5.2, "órbita de Júpiter")]:
@@ -357,14 +357,15 @@ def sensibilidade(dist_pc):
 
 def mistura_populacoes():
     t = D.sel_populacoes.copy()
-    t = t[(t["NASA — todos"] > 0) | (t["Gaia — prováveis planetas"] > 0)]
+    t = t.rename(columns={"Gaia — prováveis planetas": "Gaia — planetas < 13 M_J"})  # arquivos antigos
+    t = t[(t["NASA — todos"] > 0) | (t["Gaia — planetas < 13 M_J"] > 0)]
     t["NASA inteira"] = 100 * t["NASA — todos"] / t["NASA — todos"].sum()
     t = t.sort_values("NASA inteira", ascending=True)
     fig = go.Figure()
     for col, nome, cor in [("NASA inteira", "Todos os confirmados (NASA)", CORES["nasa"]),
                            ("mistura NASA detectável (%)", "Confirmados que o Gaia conseguiria ver",
                             CORES["texto_secundario"]),
-                           ("mistura Gaia (%)", "Prováveis planetas do Gaia", CORES["astrometria"])]:
+                           ("mistura Gaia (%)", "Candidatos do Gaia com massa < 13 M_J", CORES["astrometria"])]:
         fig.add_trace(go.Bar(y=t["nome_populacao"], x=t[col], name=nome, orientation="h", marker_color=cor,
                              hovertemplate="%{y}: %{x:.0f}%<extra>" + nome + "</extra>"))
     fig.update_layout(barmode="group", height=480, xaxis_title="% dos planetas de cada grupo",
@@ -391,8 +392,8 @@ def completeza():
     rotulos = list(c["rotulo"])
     if "1–3" in rotulos:  # fronteira α = limite, entre as faixas "0,3–1" e "1–3"
         fig.add_vline(x=rotulos.index("1–3") - 0.5, line_dash="dot", line_color=CORES["destaque"],
-                      annotation_text="limite do Gaia", annotation_position="top left")
-    fig.update_xaxes(title="Assinatura do planeta ÷ limite do Gaia (faixas)", type="category")
+                      annotation_text="limite empírico", annotation_position="top left")
+    fig.update_xaxes(title="Assinatura do planeta ÷ limite empírico (faixas)", type="category")
     fig.update_yaxes(title="% reencontrados pelo Gaia", range=[-3, 100])
     fig.update_layout(height=400, showlegend=False)
     return fig

@@ -22,6 +22,8 @@ TEFF_SOL = 5772.0        # temperatura efetiva do Sol (K), IAU 2015
 LOGG_SOL = 4.438         # gravidade superficial do Sol (cgs)
 DIAS_POR_ANO = 365.25
 
+# Limites operacionais, não fronteiras universais: o limite da queima de deutério varia com a
+# composição (cerca de 11 a 16 M_J). As probabilidades do catálogo Gaia usam outros cortes (20 e 80 M_J).
 LIMITE_ANA_MARROM_MJUP = 13.0   # queima de deutério: planeta / anã marrom
 LIMITE_ESTELAR_MJUP = 80.0      # queima de hidrogênio: anã marrom / estrela
 
@@ -81,8 +83,22 @@ def insolacao_terra(lum_lsol, semieixo_ua_):
     return _positivo(lum_lsol) / _positivo(semieixo_ua_) ** 2
 
 
+def insolacao_media_terra(lum_lsol, semieixo_ua_, excentricidade=0.0):
+    """Fluxo médio no tempo numa órbita kepleriana: <S> = L / (a² √(1 − e²)).
+
+    Para e = 0 é igual a insolacao_terra. Excentricidades fora de [0, 1) viram NaN.
+    """
+    e = np.asarray(excentricidade, dtype=float)
+    e = np.where((e >= 0) & (e < 1), e, np.nan)
+    return insolacao_terra(lum_lsol, semieixo_ua_) / np.sqrt(1 - e**2)
+
+
 def assinatura_astrometrica_uas(massa_planeta_mjup, massa_estrela_msol, semieixo_ua_, dist_pc):
     """Semiamplitude do movimento da estrela no céu (μas).
+
+    Hipótese: companheiro escuro (planeta ou anã marrom), cuja luz é desprezível. Então o
+    fotocentro medido pelo Gaia coincide com a estrela. Para um companheiro luminoso, o
+    fotocentro se move a₀ = |M₂/(M₁+M₂) − F₂/(F₁+F₂)| · a, menos que a estrela.
 
     A estrela orbita o centro de massa a uma distância a★ = a · M_p / (M★ + M_p);
     vista a d parsecs, isso dá α = a★ (UA) / d (pc) segundos de arco.

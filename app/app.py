@@ -66,7 +66,7 @@ def dec(v, casas=1):
 
 
 METODOS = ["Astrometria", "Trânsito", "Velocidade radial"]
-CLASSES = ["Provável planeta", "Provável anã marrom", "Incerto"]
+CLASSES = ["Provável < 20 M_J", "Provável 20–80 M_J", "Incerto"]
 
 # ---------------------------------------------------------------------------
 # Página Início
@@ -109,12 +109,12 @@ pagina_inicio = ui.nav_panel(
             numero(f"{D.KPI['pct_novos']}%", f"são novos: {br(D.KPI['novos'])} nunca tinham sido apontados"),
             numero(ui.HTML(f"<span class='texto2'>{D.KPI['astrometria_nasa']}</span> → "
                            f"<span style='color:{CORES['astrometria']}'>{br(D.KPI['provaveis_planetas'])}</span>"),
-                   "planetas por astrometria: confirmados até hoje → prováveis no DR4"),
+                   "por astrometria: planetas confirmados até hoje → candidatos do DR4 provavelmente abaixo de 20 M_J"),
             numero(str(D.KPI["reencontrados"]),
                    f"planetas conhecidos reencontrados pelo Gaia, período a ~{D.KPI['erro_periodo_pct']:.0f}% do da NASA"),
             col_widths=[3, 3, 3, 3]),
         ui.h2("O Gaia não achou um tipo novo de planeta. Multiplicou um tipo raro.", style="margin-top:48px"),
-        ui.p("Um modelo de populações treinado nos planetas confirmados mostra que quase todos os "
+        ui.p("Um modelo estatístico de populações, treinado nos planetas confirmados, mostra que quase todos os "
              "candidatos do Gaia caem em dois grupos: gigantes de órbitas de anos, raros até agora porque "
              "são difíceis de achar por outros métodos.", class_="lead2"),
         ui.div(*destaques_pop,
@@ -138,10 +138,12 @@ pagina_nicho = ui.nav_panel(
     ui.div(
         ui.h1("Onde estão os planetas do Gaia?"),
         ui.p("Massa × período dos candidatos de astrometria (azul) sobre os planetas confirmados (cinza). "
-             "As linhas pontilhadas são as populações encontradas pelo modelo de mistura gaussiana.",
+             "As linhas pontilhadas são os componentes do modelo de mistura gaussiana: populações "
+             "estatísticas, que não provam por si só populações físicas distintas. As massas mínimas "
+             "(M sin i) dos confirmados foram corrigidas estatisticamente antes do ajuste.",
              class_="lead2"),
         ui.layout_columns(
-            ui.input_checkbox_group("classes", "Classe do candidato", CLASSES, selected=CLASSES, inline=True),
+            ui.input_checkbox_group("classes", "Classe pelas probabilidades do Gaia", CLASSES, selected=CLASSES, inline=True),
             ui.input_switch("populacoes", "Mostrar populações (GMM)", True),
             col_widths=[7, 5]),
         output_widget("g_nicho"),
@@ -178,8 +180,9 @@ def _pagina_selecao():
                  "planetas já conhecidos.", class_="lead2"),
             ui.h3("O que o Gaia consegue ver"),
             ui.p(f"A linha dourada é a menor massa que o Gaia detecta em cada período, para uma estrela típica dos "
-                 f"candidatos ({dec(r['m_tipica_msol'])} massa solar). O limite foi medido nos próprios "
-                 "dados: é a menor assinatura detectada em cada faixa de brilho. Ela vale para uma distância só, então "
+                 f"candidatos ({dec(r['m_tipica_msol'])} massa solar). É um limite empírico, medido nos próprios "
+                 "dados: a menor assinatura detectada em cada faixa de brilho. Ele inclui os cortes de qualidade "
+                 "do catálogo e não é o limite do instrumento. Ela vale para uma distância só, então "
                  "destacamos os candidatos cuja estrela está perto da distância escolhida: eles devem ficar quase "
                  "todos acima da linha. Mova a distância e veja a região mudar.", class_="texto2"),
             ui.input_slider("dist_sel", "Distância da estrela (parsecs)", 10, 500,
@@ -199,7 +202,7 @@ def _pagina_selecao():
                     ui.h3("A mesma mistura, vista por uma janela"),
                     ui.p(f"Só {dec(pct_det)}% dos planetas confirmados estariam ao alcance do Gaia. "
                          "Comparando o Gaia com esses — e não com todos —, a diferença entre as misturas de "
-                         f"populações cai de {dec(r['dvt_inteira'], 2)} para {dec(r['dvt_detectavel'], 2)} (0 = idênticas, 1 = nada em comum). O Gaia não "
+                         f"componentes do modelo cai de {dec(r['dvt_inteira'], 2)} para {dec(r['dvt_detectavel'], 2)} (0 = idênticas, 1 = nada em comum). O Gaia não "
                          "achou outro tipo de planeta: achou muito mais do mesmo tipo, onde ele enxerga.",
                          class_="texto2"),
                     output_widget("g_mistura"), class_="cartao"),
@@ -231,16 +234,18 @@ pagina_estrelas = ui.nav_panel(
 pagina_zh = ui.nav_panel(
     "Zona habitável",
     ui.div(
-        ui.h1("Algum está numa região temperada?"),
-        ui.p("Insolação recebida × temperatura da estrela. Faixas verdes: zona habitável de Kopparapu et al. "
-             "(2014). Quase todos os candidatos são gigantes gasosos: não são habitáveis, mas luas ao redor deles "
-             "poderiam ter água líquida.", class_="lead2"),
+        ui.h1("Algum recebe a insolação de uma zona habitável?"),
+        ui.p("Insolação média ao longo da órbita × temperatura da estrela. Faixas verdes: limites de insolação "
+             "da zona habitável clássica de Kopparapu et al. (2014), calculados para planetas rochosos. A "
+             "insolação considera a excentricidade quando ela é significativa. Estar na faixa não significa ser "
+             "habitável: quase todos os candidatos são gigantes gasosos ou anãs marrons, e o interesse está em "
+             "possíveis luas ao redor deles.", class_="lead2"),
         ui.layout_columns(
             ui.input_checkbox_group("metodos_zh", "Método", METODOS, selected=METODOS, inline=True),
-            ui.input_switch("so_planetas", "Só prováveis planetas (sem anãs marrons)", False),
+            ui.input_switch("so_planetas", "Só candidatos com P(< 20 M_J) ≥ 50%", False),
             col_widths=[7, 5]),
         output_widget("g_zh"),
-        ui.h3("Candidatos na zona habitável conservadora", style="margin-top:32px"),
+        ui.h3("Candidatos com insolação na zona habitável conservadora", style="margin-top:32px"),
         ui.output_data_frame("t_zh"),
         class_="conteudo"),
 )
@@ -368,7 +373,7 @@ def server(input, output, session):
         df = D.cand[(D.cand["zona_habitavel"] == "Zona habitável conservadora")
                     & D.cand["metodo"].isin(list(input.metodos_zh()))]
         if input.so_planetas():
-            df = df[(df["metodo"] != "Astrometria") | (df["classe_massa"] == "Provável planeta")]
+            df = df[(df["metodo"] != "Astrometria") | (df["classe_massa"] == "Provável < 20 M_J")]
         cols = {"gaia_candidate_id": "Candidato", "known_system": "Sistema conhecido", "metodo": "Método",
                 "massa_planeta_mjup": "Massa (M_J)", "periodo_d": "Período (dias)",
                 "semieixo_ua": "Semieixo (UA)", "teff_k": "Teff estrela (K)", "distancia_pc": "Distância (pc)"}
@@ -408,16 +413,18 @@ def server(input, output, session):
         campos = [
             ("Sistema conhecido", l.get("known_system") if pd.notna(l.get("known_system")) else "—"),
             ("Método", l.get("metodo")), ("Situação", l.get("status_novidade")),
-            ("Classe", l.get("classe_massa") if pd.notna(l.get("classe_massa")) else "—"),
+            ("Classe (probabilidades do Gaia)", l.get("classe_massa") if pd.notna(l.get("classe_massa")) else "—"),
+            ("P(< 20 M_J) segundo o Gaia", pct(l.get("exoplanet_candidate_hrd_proba"))),
             ("Massa do companheiro", fmt(l.get("massa_planeta_mjup"), 1, " M_J")),
             ("Limite superior de massa", fmt(l.get("m2_upper_mjup"), 1, " M_J")),
             ("Período", fmt(l.get("periodo_d"), 1, " dias")),
             ("Semieixo maior", fmt(l.get("semieixo_ua"), 2, " UA")),
             ("Excentricidade", fmt(l.get("eccentricity"), 2)),
-            ("Zona habitável", l.get("zona_habitavel")),
-            ("Probabilidade de ser planeta", pct(l.get("p_planeta_mc"))),
-            ("Probabilidade de estar na zona habitável", pct(l.get("p_zh"))),
-            ("Insolação (68% de confiança)", intervalo(l, "insolacao", 2, " × Terra")),
+            ("Insolação na zona habitável?", l.get("zona_habitavel")),
+            ("Probabilidade de ser planeta (< 13 M_J)", pct(l.get("p_planeta_mc"))),
+            ("Probabilidade de insolação na zona habitável", pct(l.get("p_zh"))),
+            ("Insolação média (68% de confiança)", intervalo(l, "insolacao", 2, " × Terra")),
+            ("Massa e órbita", l.get("associacao_massa_orbita") if pd.notna(l.get("associacao_massa_orbita")) else "—"),
             ("Raio do planeta (68% de confiança)", intervalo(l, "raio", 2, " R_J")),
             ("Distância", fmt(l.get("distancia_pc"), 1, " pc")),
             ("Temperatura da estrela", fmt(l.get("teff_k"), 0, " K")),
